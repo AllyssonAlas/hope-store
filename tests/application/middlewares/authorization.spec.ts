@@ -7,12 +7,13 @@ describe('AuthorizationMiddleware', () => {
   let request: {
     authorization: string;
   };
-  let requiredPermission: 'any_required_permission';
+  let requiredPermission: string;
 
   beforeAll(() => {
     request = {
       authorization: 'any_authorization_token',
     };
+    requiredPermission = 'any_required_permission';
     authorize = jest.fn().mockResolvedValue({ userId: 'any_user_id' });
   });
 

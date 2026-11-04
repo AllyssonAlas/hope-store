@@ -16,6 +16,7 @@
     "target": "es2021",
     "rootDirs": ["src", "tests"],
     "strict": true,
+    "types": ["jest", "node"]
   },
   "include": ["src", "tests"]
 }

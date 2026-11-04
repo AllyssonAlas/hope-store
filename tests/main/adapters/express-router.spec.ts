@@ -15,6 +15,7 @@ describe('ExpressRouter', () => {
   beforeAll(() => {
     req = getMockReq({ body: { anyBody: 'any' }, locals: { anyLocals: 'any_locals' } });
     res = getMockRes().res;
+    next = getMockRes().next;
     controller = mock();
     controller.handle.mockResolvedValue({
       statusCode: 200,

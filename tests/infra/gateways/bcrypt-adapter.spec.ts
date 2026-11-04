@@ -51,7 +51,7 @@ describe('BcryptAdapter', () => {
     test('Should call compare with correct values', async () => {
       await sut.compare({ plaintext: 'any_value', digest: 'any_digest' });
 
-      expect(fakeBcrypt.compare).toBeCalledWith('any_value', 'any_digest');
+      expect(fakeBcrypt.compare).toHaveBeenCalledWith('any_value', 'any_digest');
     });
 
     test('Should throw if hash throws', async () => {

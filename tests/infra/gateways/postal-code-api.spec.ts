@@ -9,6 +9,7 @@ describe('PostalCodeApi', () => {
   let postalCode: string;
 
   beforeAll(() => {
+    postalCode = 'any_postal_code';
     httpClient = mock();
     httpClient.get.mockResolvedValue({
       cep: 'any_postal_code',
