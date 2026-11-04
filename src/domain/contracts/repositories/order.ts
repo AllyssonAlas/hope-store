@@ -5,7 +5,7 @@ export interface SaveOrderRepository {
 export namespace SaveOrderRepository {
   export type Input = {
     userId: string;
-    products: Array <{ id: string; quantity: number }>;
+    products: Array<{ id: string; quantity: number }>;
     contact: string;
     address: {
       street: string;
@@ -21,8 +21,8 @@ export namespace SaveOrderRepository {
 
   export type Output = {
     id: string;
-    products: Array <{ id: string; quantity: number }>;
+    products: Array<{ id: string; quantity: number }>;
     status: string;
     value: number;
-  }
+  };
 }

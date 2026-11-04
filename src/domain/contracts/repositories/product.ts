@@ -8,7 +8,7 @@ export namespace CreateProductRepository {
     description: string;
     price: number;
     quantity: number;
-  }
+  };
 }
 
 export interface LoadProductsListRepository {
@@ -18,13 +18,13 @@ export interface LoadProductsListRepository {
 export namespace LoadProductsListRepository {
   export type Input = {
     ids: string[];
-  }
+  };
 
   export type Output = Array<{
-    id: string
+    id: string;
     name: string;
     description: string;
     price: number;
     quantity: number;
-  }>
+  }>;
 }

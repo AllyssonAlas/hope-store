@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-import { LoadUserRepository, SaveUserRepository } from '@/domain/contracts/repositories';
+import type { LoadUserRepository, SaveUserRepository } from '@/domain/contracts/repositories';
 
 export class PgUserRepository implements LoadUserRepository, SaveUserRepository {
   private prisma = new PrismaClient();

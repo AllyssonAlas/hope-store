@@ -50,9 +50,7 @@ describe('Order Routes', () => {
         .post('/api/order/create')
         .set('authorization', authorization)
         .send({
-          products: [
-            { id: 'any_product_id_1', quantity: 1 },
-          ],
+          products: [{ id: 'any_product_id_1', quantity: 1 }],
           contact: 'any_contact_@gmail.com',
           address: {
             number: 'any_number',
@@ -66,9 +64,7 @@ describe('Order Routes', () => {
 
       expect(status).toBe(200);
       expect(body.id).toBeTruthy();
-      expect(body.products).toEqual([
-        { id: 'any_product_id_1', quantity: 1 },
-      ]);
+      expect(body.products).toEqual([{ id: 'any_product_id_1', quantity: 1 }]);
       expect(body.status).toBe('pending');
       expect(body.value).toBe(50);
     });
@@ -87,9 +83,7 @@ describe('Order Routes', () => {
         .post('/api/order/create')
         .set('authorization', authorization)
         .send({
-          products: [
-            { id: 'any_product_id_1', quantity: 1 },
-          ],
+          products: [{ id: 'any_product_id_1', quantity: 1 }],
           contact: 'any_contact_@gmail.com',
           address: {
             number: 'any_number',

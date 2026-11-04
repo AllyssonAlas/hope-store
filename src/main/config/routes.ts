@@ -1,6 +1,6 @@
-import { Express, Router } from 'express';
-import { readdirSync } from 'fs';
-import { join } from 'path';
+import { type Express, Router } from 'express';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const setupRoutes = (app: Express): void => {
   const router = Router();

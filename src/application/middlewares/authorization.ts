@@ -1,17 +1,17 @@
-import { Authorization as Authorize } from '@/domain/usecases';
-import { unauthorized, forbidden, HttpResponse, ok } from '@/application/helpers';
-import { Middleware } from '@/application/middlewares';
+import type { Authorization as Authorize } from '@/domain/usecases';
+import { unauthorized, forbidden, type HttpResponse, ok } from '@/application/helpers';
+import type { Middleware } from '@/application/middlewares';
 import { RequiredStringValidator } from '@/application/validation';
 
 type HttpRequest = {
   authorization: string;
-}
+};
 
 export class AuthorizationMiddleware implements Middleware {
   constructor(
     private readonly authorize: Authorize,
     private readonly requiredPermission: string,
-  ) {};
+  ) {}
 
   async handle({ authorization }: HttpRequest): Promise<HttpResponse> {
     try {
@@ -23,7 +23,7 @@ export class AuthorizationMiddleware implements Middleware {
         requiredPermission: this.requiredPermission,
       });
       return ok({ userId });
-    } catch (error) {
+    } catch {
       return forbidden();
     }
   }

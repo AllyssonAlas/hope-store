@@ -1,9 +1,9 @@
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
 import { Order } from '@/domain/entities';
-import { setupCreateOrder, CreateOrder } from '@/domain/usecases';
-import { LoadProductsListRepository, SaveOrderRepository } from '@/domain/contracts/repositories';
-import { PostalCode } from '@/domain/contracts/gateways';
+import { setupCreateOrder, type CreateOrder } from '@/domain/usecases';
+import type { LoadProductsListRepository, SaveOrderRepository } from '@/domain/contracts/repositories';
+import type { PostalCode } from '@/domain/contracts/gateways';
 import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '@/domain/errors';
 
 jest.mock('@/domain/entities/order');
@@ -14,20 +14,20 @@ describe('CreateProduct', () => {
   let postalCodeApi: MockProxy<PostalCode>;
   let orderRepository: MockProxy<SaveOrderRepository>;
   let input: {
-    userId: string
+    userId: string;
     products: Array<{
-      id: string
-      quantity: number
-    }>
-    contact: string
+      id: string;
+      quantity: number;
+    }>;
+    contact: string;
     address: {
-      street: string
-      number: string
-      neighborhood: string
-      city: string
-      state: string
-      postalCode: string
-    }
+      street: string;
+      number: string;
+      neighborhood: string;
+      city: string;
+      state: string;
+      postalCode: string;
+    };
   };
 
   beforeAll(() => {
@@ -91,7 +91,9 @@ describe('CreateProduct', () => {
   it('Should call LoadProductsListRepository with correct input', async () => {
     await sut(input);
 
-    expect(productRepository.loadList).toHaveBeenCalledWith({ ids: ['any_product_id_1', 'any_product_id_2'] });
+    expect(productRepository.loadList).toHaveBeenCalledWith({
+      ids: ['any_product_id_1', 'any_product_id_2'],
+    });
     expect(productRepository.loadList).toHaveBeenCalledTimes(1);
   });
 
@@ -112,7 +114,10 @@ describe('CreateProduct', () => {
       quantity: 2,
     });
 
-    const result = await sut({ ...input, products: [{ id: 'any_product_id_1', quantity: 99 }] });
+    const result = await sut({
+      ...input,
+      products: [{ id: 'any_product_id_1', quantity: 99 }],
+    });
 
     expect(result).toEqual(new InsufficientProductAmountError('any_product_id_1', 2));
   });

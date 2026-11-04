@@ -1,8 +1,8 @@
-import { Request, Response, RequestHandler, NextFunction } from 'express';
+import type { Request, Response, RequestHandler, NextFunction } from 'express';
 import { getMockReq, getMockRes } from '@jest-mock/express';
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { Controller } from '@/application/controllers';
+import type { Controller } from '@/application/controllers';
 import { adaptExpressRoute } from '@/main/adapters';
 
 describe('ExpressRouter', () => {
@@ -13,7 +13,10 @@ describe('ExpressRouter', () => {
   let controller: MockProxy<Controller>;
 
   beforeAll(() => {
-    req = getMockReq({ body: { anyBody: 'any' }, locals: { anyLocals: 'any_locals' } });
+    req = getMockReq({
+      body: { anyBody: 'any' },
+      locals: { anyLocals: 'any_locals' },
+    });
     res = getMockRes().res;
     next = getMockRes().next;
     controller = mock();
@@ -30,7 +33,10 @@ describe('ExpressRouter', () => {
   it('Should call handle with correct request', async () => {
     await sut(req, res, next);
 
-    expect(controller.handle).toHaveBeenCalledWith({ anyBody: 'any', anyLocals: 'any_locals' });
+    expect(controller.handle).toHaveBeenCalledWith({
+      anyBody: 'any',
+      anyLocals: 'any_locals',
+    });
     expect(controller.handle).toHaveBeenCalledTimes(1);
   });
 

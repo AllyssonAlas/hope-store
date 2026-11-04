@@ -1,6 +1,6 @@
 import { UnauthorizedError, ForbiddenError, ServerError } from '@/application/errors';
 
-export type HttpResponse <T = any> = {
+export type HttpResponse<T = any> = {
   data: T;
   statusCode: number;
 };

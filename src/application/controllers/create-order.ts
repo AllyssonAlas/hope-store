@@ -1,40 +1,42 @@
-import { CreateOrder } from '@/domain/usecases';
+import type { CreateOrder } from '@/domain/usecases';
 import { Controller } from '@/application/controllers';
-import { ValidationBuilder as Builder, Validator } from '@/application/validation';
-import { HttpResponse, badRequest, ok } from '@/application/helpers';
+import { ValidationBuilder as Builder, type Validator } from '@/application/validation';
+import { type HttpResponse, badRequest, ok } from '@/application/helpers';
 
 type HttpRequest = {
-  userId: string
+  userId: string;
   products: Array<{
-    id: string
-    quantity: number
-  }>
-  contact: string
+    id: string;
+    quantity: number;
+  }>;
+  contact: string;
   address: {
-    street: string
-    number: string
-    neighborhood: string
-    city: string
-    postalCode: string
-    state: string
-  }
-}
+    street: string;
+    number: string;
+    neighborhood: string;
+    city: string;
+    postalCode: string;
+    state: string;
+  };
+};
 
-type Model = {
-  products: Array<{
-    id: string
-    quantity: number
-  }>
-  status: string
-  value: number
-} | Error ;
+type Model =
+  | {
+      products: Array<{
+        id: string;
+        quantity: number;
+      }>;
+      status: string;
+      value: number;
+    }
+  | Error;
 
 export class CreateOrderController extends Controller {
   constructor(private readonly createOrder: CreateOrder) {
     super();
   }
 
-  async perform(httpRequest: HttpRequest):Promise<HttpResponse<Model>> {
+  async perform(httpRequest: HttpRequest): Promise<HttpResponse<Model>> {
     const result = await this.createOrder(httpRequest);
     if (result instanceof Error) {
       return badRequest(result);

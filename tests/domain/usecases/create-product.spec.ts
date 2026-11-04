@@ -1,8 +1,8 @@
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
 import { Product } from '@/domain/entities';
-import { setupCreateProduct, CreateProduct } from '@/domain/usecases';
-import { CreateProductRepository } from '@/domain/contracts/repositories';
+import { setupCreateProduct, type CreateProduct } from '@/domain/usecases';
+import type { CreateProductRepository } from '@/domain/contracts/repositories';
 
 jest.mock('@/domain/entities/product');
 

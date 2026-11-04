@@ -8,8 +8,8 @@ export namespace LoadRoleRepository {
   };
 
   export type Output = {
-    id: string,
-    name: string,
+    id: string;
+    name: string;
     permissions: string[];
   } | null;
 }

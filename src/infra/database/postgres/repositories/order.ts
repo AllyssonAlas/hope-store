@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-import { SaveOrderRepository } from '@/domain/contracts/repositories';
+import type { SaveOrderRepository } from '@/domain/contracts/repositories';
 
 export class PgOrderRepository implements SaveOrderRepository {
   private prisma = new PrismaClient();
@@ -11,7 +11,8 @@ export class PgOrderRepository implements SaveOrderRepository {
     });
     const order = await this.prisma.order.create({
       data: {
-        ...rest, addressId: addressData.id,
+        ...rest,
+        addressId: addressData.id,
       },
     });
     return {

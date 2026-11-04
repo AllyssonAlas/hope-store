@@ -1,8 +1,7 @@
+import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { mock, MockProxy } from 'jest-mock-extended';
-
-import { setupAuthorization, Authorization } from '@/domain/usecases';
-import { JwtTokenValidator } from '@/domain/contracts/gateways';
+import { setupAuthorization, type Authorization } from '@/domain/usecases';
+import type { JwtTokenValidator } from '@/domain/contracts/gateways';
 import { InvalidTokenError, RequiredPermissionError } from '@/domain/errors';
 
 describe('Authorization', () => {
@@ -54,7 +53,10 @@ describe('Authorization', () => {
   });
 
   it('Should throw RequiredPermissionError if token permissions does not include requiredPermission', async () => {
-    const promise = sut({ token: input.token, requiredPermission: 'invalid_required_permission' });
+    const promise = sut({
+      token: input.token,
+      requiredPermission: 'invalid_required_permission',
+    });
 
     await expect(promise).rejects.toThrow(new RequiredPermissionError());
   });

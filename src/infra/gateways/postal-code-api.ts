@@ -1,5 +1,5 @@
-import { PostalCode } from '@/domain/contracts/gateways';
-import { HttpGetClient } from '@/infra/contracts/gateways';
+import type { PostalCode } from '@/domain/contracts/gateways';
+import type { HttpGetClient } from '@/infra/contracts/gateways';
 
 type ApiAddress = {
   cep: string;
@@ -7,7 +7,7 @@ type ApiAddress = {
   neighborhood: string;
   street: string;
   state: string;
-}
+};
 
 export class PostalCodeApi implements PostalCode {
   private readonly baseUrl = 'https://brasilapi.com.br/api/cep/v2/';
@@ -16,7 +16,9 @@ export class PostalCodeApi implements PostalCode {
 
   async getAddress({ postalCode }: PostalCode.Input): Promise<PostalCode.Output> {
     try {
-      const response = await this.httpClient.get<ApiAddress>({ url: this.baseUrl + postalCode });
+      const response = await this.httpClient.get<ApiAddress>({
+        url: this.baseUrl + postalCode,
+      });
       return {
         city: response.city,
         neighborhood: response.neighborhood,
@@ -24,7 +26,7 @@ export class PostalCodeApi implements PostalCode {
         street: response.street,
         state: response.state,
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }

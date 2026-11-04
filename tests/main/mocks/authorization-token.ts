@@ -1,4 +1,3 @@
-
 import { sign } from 'jsonwebtoken';
 import { PrismaClient } from '@prisma/client';
 
@@ -26,9 +25,13 @@ export const mockAuthorizationToken = async (permission: string): Promise<string
     },
   });
 
-  return sign({
-    id: user.id,
-    role: 'any_role_name',
-    permissions: [permission],
-  }, env.jwtSecret, { expiresIn: AuthToken.expirationInMs / 1000 });
+  return sign(
+    {
+      id: user.id,
+      role: 'any_role_name',
+      permissions: [permission],
+    },
+    env.jwtSecret,
+    { expiresIn: AuthToken.expirationInMs / 1000 },
+  );
 };

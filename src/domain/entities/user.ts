@@ -3,7 +3,7 @@ type UserData = {
   email: string;
   password: string;
   role: string;
-}
+};
 
 export class User {
   name: string;

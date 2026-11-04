@@ -1,10 +1,10 @@
-import { badRequest, HttpResponse, serverError } from '@/application/helpers';
-import { ValidationComposite, Validator } from '@/application/validation';
+import { badRequest, type HttpResponse, serverError } from '@/application/helpers';
+import { ValidationComposite, type Validator } from '@/application/validation';
 
 export abstract class Controller {
   abstract perform(httpRequest: any): Promise<HttpResponse>;
 
-  buildValidators(httpRequest: any): Validator[] {
+  buildValidators(_httpRequest: any): Validator[] {
     return [];
   }
 

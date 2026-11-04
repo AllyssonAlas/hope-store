@@ -1,9 +1,9 @@
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { setupAuthentication, Authentication } from '@/domain/usecases';
+import { setupAuthentication, type Authentication } from '@/domain/usecases';
 import { AuthToken } from '@/domain/entities';
-import { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
+import type { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
+import type { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
 import { InvalidCredentialsError } from '@/domain/errors';
 
 describe('Authentication', () => {
@@ -29,7 +29,11 @@ describe('Authentication', () => {
     hasherComparer = mock();
     hasherComparer.compare.mockResolvedValue({ isValid: true });
     roleRepository = mock();
-    roleRepository.load.mockResolvedValue({ id: 'any_role_id', name: 'any_role_name', permissions: ['any_permissions'] });
+    roleRepository.load.mockResolvedValue({
+      id: 'any_role_id',
+      name: 'any_role_name',
+      permissions: ['any_permissions'],
+    });
     authToken = mock();
     authToken.generate.mockResolvedValue({ token: 'any_token' });
     input = {
@@ -45,7 +49,9 @@ describe('Authentication', () => {
   it('Should call LoadUserRepository with correct input', async () => {
     await sut(input);
 
-    expect(userRepository.load).toHaveBeenCalledWith({ email: 'any_user_email' });
+    expect(userRepository.load).toHaveBeenCalledWith({
+      email: 'any_user_email',
+    });
     expect(userRepository.load).toHaveBeenCalledTimes(1);
   });
 

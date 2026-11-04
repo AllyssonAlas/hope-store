@@ -1,17 +1,17 @@
 import { AuthToken } from '@/domain/entities';
-import { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
+import type { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
+import type { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
 import { InvalidCredentialsError } from '@/domain/errors';
 
-type Input = { email: string, password: string }
-type Output = { authToken: string, email: string, name: string }
-export type Authentication = (input: Input) => Promise<Output>
+type Input = { email: string; password: string };
+type Output = { authToken: string; email: string; name: string };
+export type Authentication = (input: Input) => Promise<Output>;
 type Setup = (
   userRepo: LoadUserRepository,
   hasher: HasherComparer,
   roleRepo: LoadRoleRepository,
-  authToken: JwtTokenGenerator
-) => Authentication
+  authToken: JwtTokenGenerator,
+) => Authentication;
 
 export const setupAuthentication: Setup = (userRepo, hasher, roleRepo, authToken) => {
   return async ({ email, password }) => {
@@ -19,7 +19,10 @@ export const setupAuthentication: Setup = (userRepo, hasher, roleRepo, authToken
     if (!user) {
       throw new InvalidCredentialsError();
     }
-    const { isValid } = await hasher.compare({ plaintext: password, digest: user.password });
+    const { isValid } = await hasher.compare({
+      plaintext: password,
+      digest: user.password,
+    });
     if (!isValid) {
       throw new InvalidCredentialsError();
     }

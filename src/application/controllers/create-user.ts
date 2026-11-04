@@ -1,6 +1,6 @@
-import { CreateUser, Authentication } from '@/domain/usecases';
-import { HttpResponse, forbidden, ok } from '@/application/helpers';
-import { ValidationBuilder as Builder, Validator } from '@/application/validation';
+import type { CreateUser, Authentication } from '@/domain/usecases';
+import { type HttpResponse, forbidden, ok } from '@/application/helpers';
+import { ValidationBuilder as Builder, type Validator } from '@/application/validation';
 import { Controller } from '@/application/controllers';
 
 type HttpRequest = {
@@ -8,13 +8,15 @@ type HttpRequest = {
   email: string;
   password: string;
   role: string;
-}
+};
 
-type Model = {
-  authToken: string
-  email: string
-  name: string
-} | Error ;
+type Model =
+  | {
+      authToken: string;
+      email: string;
+      name: string;
+    }
+  | Error;
 
 export class CreateUserController extends Controller {
   constructor(
@@ -24,13 +26,13 @@ export class CreateUserController extends Controller {
     super();
   }
 
-  async perform(httpRequest: HttpRequest):Promise<HttpResponse<Model>> {
+  async perform(httpRequest: HttpRequest): Promise<HttpResponse<Model>> {
     try {
       const { email, password } = httpRequest;
       await this.createUser(httpRequest);
       const user = await this.authentication({ email, password });
       return ok(user);
-    } catch (error) {
+    } catch {
       return forbidden();
     }
   }

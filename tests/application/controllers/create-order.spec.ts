@@ -1,29 +1,25 @@
 import { CreateOrderController, Controller } from '@/application/controllers';
-import {
-  RequiredStringValidator,
-  RequiredArrayValidator,
-  RequiredEmailValidator,
-} from '@/application/validation';
+import { RequiredStringValidator, RequiredArrayValidator, RequiredEmailValidator } from '@/application/validation';
 import { InvalidAddressError } from '@/domain/errors';
 
 describe('CreateOrderController', () => {
   let sut: CreateOrderController;
   let createOrder: jest.Mock;
   let request: {
-    userId: string
+    userId: string;
     products: Array<{
-      id: string
-      quantity: number
-    }>
-    contact: string
+      id: string;
+      quantity: number;
+    }>;
+    contact: string;
     address: {
-      street: string
-      number: string
-      neighborhood: string
-      city: string
-      state: string
-      postalCode: string
-    }
+      street: string;
+      number: string;
+      neighborhood: string;
+      city: string;
+      state: string;
+      postalCode: string;
+    };
   };
 
   beforeAll(() => {
@@ -105,7 +101,10 @@ describe('CreateOrderController', () => {
 
     const response = await sut.handle(request);
 
-    expect(response).toEqual({ data: new InvalidAddressError(), statusCode: 400 });
+    expect(response).toEqual({
+      data: new InvalidAddressError(),
+      statusCode: 400,
+    });
   });
 
   it('Should return 200 on success', async () => {

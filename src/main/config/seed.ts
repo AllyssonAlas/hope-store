@@ -11,7 +11,7 @@ async function main() {
   await prisma.permission.deleteMany({});
 
   await prisma.role.createMany({
-    data: rolesList.map(role => ({ name: role })),
+    data: rolesList.map((role) => ({ name: role })),
   });
 
   for (const permission of permissionsList) {
@@ -19,7 +19,7 @@ async function main() {
       data: {
         name: permission.name,
         roles: {
-          connect: permission.roles.map(role => ({ name: role })),
+          connect: permission.roles.map((role) => ({ name: role })),
         },
       },
     });

@@ -68,7 +68,9 @@ describe('PgProductRepository', () => {
         ],
       });
 
-      const productsList = await sut.loadList({ ids: ['product_id_1', 'product_id_2'] });
+      const productsList = await sut.loadList({
+        ids: ['product_id_1', 'product_id_2'],
+      });
 
       expect(productsList).toEqual([
         {
@@ -106,7 +108,9 @@ describe('PgProductRepository', () => {
         ],
       });
 
-      const productsList = await sut.loadList({ ids: ['product_id_2', 'product_id_3'] });
+      const productsList = await sut.loadList({
+        ids: ['product_id_2', 'product_id_3'],
+      });
 
       expect(productsList).toEqual([]);
       expect(productsList).toHaveLength(0);

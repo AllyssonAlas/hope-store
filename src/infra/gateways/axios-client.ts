@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { HttpGetClient } from '@/infra/contracts/gateways';
+import type { HttpGetClient } from '@/infra/contracts/gateways';
 
 export class AxiosHttpClient implements HttpGetClient {
   async get<T = any>({ url, params }: HttpGetClient.Input): Promise<T> {

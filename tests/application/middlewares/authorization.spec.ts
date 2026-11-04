@@ -51,7 +51,10 @@ describe('AuthorizationMiddleware', () => {
   it('Should call Authorization with correct input', async () => {
     await sut.handle(request);
 
-    expect(authorize).toHaveBeenCalledWith({ token: request.authorization, requiredPermission });
+    expect(authorize).toHaveBeenCalledWith({
+      token: request.authorization,
+      requiredPermission,
+    });
     expect(authorize).toHaveBeenCalledTimes(1);
   });
 

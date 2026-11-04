@@ -2,7 +2,7 @@
 export enum permissions {
   create_product,
   create_order,
-};
+}
 
 export const permissionsList = [
   { name: 'create_product', roles: ['admin'] },

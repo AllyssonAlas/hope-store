@@ -1,9 +1,9 @@
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
 import { User } from '@/domain/entities';
-import { setupCreateUser, CreateUser } from '@/domain/usecases';
-import { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import { HasherGenerator } from '@/domain/contracts/gateways';
+import { setupCreateUser, type CreateUser } from '@/domain/usecases';
+import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
+import type { HasherGenerator } from '@/domain/contracts/gateways';
 import { EmailAlreadyExistsError, NonexistentRoleError } from '@/domain/errors';
 
 jest.mock('@/domain/entities/user');
@@ -30,7 +30,9 @@ describe('CreateUser', () => {
       permissions: ['any_permission'],
     });
     hasherGenerator = mock();
-    hasherGenerator.generate.mockResolvedValue({ ciphertext: 'any_hashed_password' });
+    hasherGenerator.generate.mockResolvedValue({
+      ciphertext: 'any_hashed_password',
+    });
     input = {
       name: 'any_user_name',
       email: 'any_user_email',
@@ -46,7 +48,9 @@ describe('CreateUser', () => {
   it('Should call LoadUserRepository with correct input', async () => {
     await sut(input);
 
-    expect(userRepository.load).toHaveBeenCalledWith({ email: 'any_user_email' });
+    expect(userRepository.load).toHaveBeenCalledWith({
+      email: 'any_user_email',
+    });
     expect(userRepository.load).toHaveBeenCalledTimes(1);
   });
 
@@ -75,7 +79,9 @@ describe('CreateUser', () => {
   it('Should call HashGenerator with correct input', async () => {
     await sut(input);
 
-    expect(hasherGenerator.generate).toHaveBeenCalledWith({ plaintext: 'any_user_password' });
+    expect(hasherGenerator.generate).toHaveBeenCalledWith({
+      plaintext: 'any_user_password',
+    });
     expect(hasherGenerator.generate).toHaveBeenCalledTimes(1);
   });
 

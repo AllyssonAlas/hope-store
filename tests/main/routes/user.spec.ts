@@ -27,10 +27,7 @@ describe('User Routes', () => {
           id: 'any_role_id',
           name: 'any_role_name',
           permissions: {
-            create: [
-              { name: 'any_permission_1' },
-              { name: 'any_permission_2' },
-            ],
+            create: [{ name: 'any_permission_1' }, { name: 'any_permission_2' }],
           },
         },
       });
@@ -44,11 +41,15 @@ describe('User Routes', () => {
 
       const newUser = await prisma.user.findFirst();
 
-      const authToken = sign({
-        id: newUser?.id,
-        role: 'any_role_name',
-        permissions: ['any_permission_1', 'any_permission_2'],
-      }, env.jwtSecret, { expiresIn: AuthToken.expirationInMs / 1000 });
+      const authToken = sign(
+        {
+          id: newUser?.id,
+          role: 'any_role_name',
+          permissions: ['any_permission_1', 'any_permission_2'],
+        },
+        env.jwtSecret,
+        { expiresIn: AuthToken.expirationInMs / 1000 },
+      );
 
       expect(status).toBe(200);
       expect(body).toEqual({

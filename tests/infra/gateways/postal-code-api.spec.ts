@@ -1,7 +1,7 @@
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 import { AxiosError } from 'axios';
 
-import { PostalCodeApi, AxiosHttpClient } from '@/infra/gateways';
+import { PostalCodeApi, type AxiosHttpClient } from '@/infra/gateways';
 
 describe('PostalCodeApi', () => {
   let sut: PostalCodeApi;

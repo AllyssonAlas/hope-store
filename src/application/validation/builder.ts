@@ -6,7 +6,7 @@ import {
   RequiredIntegerValidator,
   RequiredMinValueValidator,
   RequiredArrayValidator,
-  Validator,
+  type Validator,
 } from '@/application/validation';
 
 export class ValidationBuilder {
@@ -16,7 +16,7 @@ export class ValidationBuilder {
     private readonly validators: Validator[] = [],
   ) {}
 
-  static of({ value, fieldName }: { value: any, fieldName: string }): ValidationBuilder {
+  static of({ value, fieldName }: { value: any; fieldName: string }): ValidationBuilder {
     return new ValidationBuilder(value, fieldName);
   }
 

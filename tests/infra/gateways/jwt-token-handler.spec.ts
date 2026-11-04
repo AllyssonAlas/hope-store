@@ -41,7 +41,9 @@ describe('JwtTokenHandler', () => {
     it('Should call sign with correct input', async () => {
       await sut.generate({ ...tokenData, expirationInMs });
 
-      expect(fakeJwt.sign).toHaveBeenCalledWith(tokenData, secret, { expiresIn: 1 });
+      expect(fakeJwt.sign).toHaveBeenCalledWith(tokenData, secret, {
+        expiresIn: 1,
+      });
       expect(fakeJwt.sign).toHaveBeenCalledTimes(1);
     });
 

@@ -1,6 +1,6 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 
-import { Middleware } from '@/application/middlewares';
+import type { Middleware } from '@/application/middlewares';
 
 type Adapter = (middleware: Middleware) => RequestHandler;
 

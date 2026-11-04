@@ -4,7 +4,7 @@ type ProductData = {
   description: string;
   price: number;
   quantity: number;
-}
+};
 
 export class Product {
   id?: string;

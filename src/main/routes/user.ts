@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import type { Router } from 'express';
 import { makeCreateUserController } from '@/main/factories/application/controllers';
 import { adaptExpressRoute as adapt } from '@/main/adapters';
 

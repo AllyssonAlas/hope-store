@@ -1,8 +1,8 @@
-import { NextFunction, Request, Response, RequestHandler } from 'express';
+import type { NextFunction, Request, Response, RequestHandler } from 'express';
 import { getMockReq, getMockRes } from '@jest-mock/express';
-import { mock, MockProxy } from 'jest-mock-extended';
+import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { Middleware } from '@/application/middlewares';
+import type { Middleware } from '@/application/middlewares';
 import { adaptExpressMiddleware } from '@/main/adapters';
 
 describe('ExpressMiddleware', () => {

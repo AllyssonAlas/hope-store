@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-import { CreateProductRepository, LoadProductsListRepository } from '@/domain/contracts/repositories';
+import type { CreateProductRepository, LoadProductsListRepository } from '@/domain/contracts/repositories';
 
 export class PgProductRepository implements CreateProductRepository, LoadProductsListRepository {
   private prisma = new PrismaClient();
@@ -15,7 +15,7 @@ export class PgProductRepository implements CreateProductRepository, LoadProduct
         id: { in: ids },
       },
     });
-    const productsFormatted = products.map(product => ({
+    const productsFormatted = products.map((product) => ({
       ...product,
       price: Number(product.price),
     }));

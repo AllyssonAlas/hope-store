@@ -25,11 +25,7 @@ describe('PgRoleRepository', () => {
         data: {
           name: 'any_role_name',
           permissions: {
-            create: [
-              { name: 'any_permission_1' },
-              { name: 'any_permission_2' },
-              { name: 'any_permission_3' },
-            ],
+            create: [{ name: 'any_permission_1' }, { name: 'any_permission_2' }, { name: 'any_permission_3' }],
           },
         },
       });
@@ -38,11 +34,7 @@ describe('PgRoleRepository', () => {
 
       expect(role?.id).toBeTruthy();
       expect(role?.name).toBe('any_role_name');
-      expect(role?.permissions).toEqual([
-        'any_permission_1',
-        'any_permission_2',
-        'any_permission_3',
-      ]);
+      expect(role?.permissions).toEqual(['any_permission_1', 'any_permission_2', 'any_permission_3']);
     });
 
     it('Should return a role with only its belonging permissions', async () => {
@@ -59,9 +51,7 @@ describe('PgRoleRepository', () => {
         data: {
           name: 'any_role_name_2',
           permissions: {
-            create: [
-              { name: 'any_permission_3' },
-            ],
+            create: [{ name: 'any_permission_3' }],
           },
         },
       });

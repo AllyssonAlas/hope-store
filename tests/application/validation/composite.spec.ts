@@ -1,7 +1,6 @@
+import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { mock, MockProxy } from 'jest-mock-extended';
-
-import { Validator, ValidationComposite } from '@/application/validation';
+import { type Validator, ValidationComposite } from '@/application/validation';
 
 describe('ValidationComposite', () => {
   let sut: ValidationComposite;

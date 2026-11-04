@@ -5,7 +5,7 @@ import { BcryptAdapter } from '@/infra/gateways';
 jest.mock('bcrypt');
 
 describe('BcryptAdapter', () => {
-  let sut : BcryptAdapter;
+  let sut: BcryptAdapter;
   let fakeBcrypt: jest.Mocked<typeof bcrypt>;
   let salt: 12;
   let plaintext: string;
@@ -59,7 +59,10 @@ describe('BcryptAdapter', () => {
         throw new Error();
       });
 
-      const promise = sut.compare({ plaintext: 'any_value', digest: 'any_digest' });
+      const promise = sut.compare({
+        plaintext: 'any_value',
+        digest: 'any_digest',
+      });
 
       await expect(promise).rejects.toThrow();
     });
@@ -67,13 +70,19 @@ describe('BcryptAdapter', () => {
     test('Should return isValid false when compare fails', async () => {
       jest.spyOn(bcrypt, 'compare').mockImplementationOnce(() => false);
 
-      const { isValid } = await sut.compare({ plaintext: 'any_value', digest: 'any_digest' });
+      const { isValid } = await sut.compare({
+        plaintext: 'any_value',
+        digest: 'any_digest',
+      });
 
       expect(isValid).toBe(false);
     });
 
     test('Should return isValid true on success', async () => {
-      const { isValid } = await sut.compare({ plaintext: 'any_value', digest: 'any_digest' });
+      const { isValid } = await sut.compare({
+        plaintext: 'any_value',
+        digest: 'any_digest',
+      });
 
       expect(isValid).toBe(true);
     });
