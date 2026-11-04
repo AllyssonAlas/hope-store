@@ -13,9 +13,11 @@
     "@types/jest": "^30.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/module-alias": "^2.0.4",
-    "@types/node": "^18.11.18",
+    "@types/node": "^24.19.2",
     "@typescript-eslint/eslint-plugin": "^5.48.2",
     "@typescript-eslint/parser": "^5.48.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "babel-jest": "^30.5.2",
     "dotenv-cli": "^11.1.0",
     "eslint": "^8.32.0",
     "eslint-config-standard": "^17.1.0",
@@ -30,7 +32,7 @@
     "lint-staged": "^13.1.0",
     "prisma": "^5.1.1",
     "ts-jest": "^29.4.15",
-    "typescript": "^4.9.4"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "scripts": {
     "start": "node -r dotenv/config dist/main",
