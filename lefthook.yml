@@ -1,0 +1,12 @@
+commit-msg:
+  commands:
+    check: 
+      run: .git/hooks/commit-msg $1
+pre-commit:
+  commands: 
+    lint: 
+      run: npx lint-staged
+pre-push:
+  commands: 
+    lint: 
+      run: npm run test:coverage
