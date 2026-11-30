@@ -5,7 +5,10 @@ commit-msg:
 pre-commit:
   commands: 
     lint: 
-      run: npx lint-staged
+      run: npm run lint:fix
+      stage_fixed: true
+    test: 
+      run: npm run test:staged -- {staged_files}
 pre-push:
   commands: 
     lint: 
