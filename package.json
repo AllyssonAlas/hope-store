@@ -5,6 +5,10 @@
   "type": "module",
   "author": "Allysson Alas",
   "license": "MIT",
+   "imports": {
+    "#/*": "./src/*",
+    "#/tests/*": "./tests/*"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
     "@jest-mock/express": "^3.0.0",

@@ -12,7 +12,7 @@ jest.unstable_mockModule('jsonwebtoken', () => ({
 }));
 
 const { default: jwt } = await import('jsonwebtoken');
-const { JwtTokenHandler } = await import('@/infra/gateways');
+const { JwtTokenHandler } = await import('#/infra/gateways');
 
 describe('JwtTokenHandler', () => {
   let sut: InstanceType<typeof JwtTokenHandler>;

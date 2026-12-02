@@ -1,7 +1,7 @@
-import { AuthToken } from '@/domain/entities';
-import type { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import type { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
-import { InvalidCredentialsError } from '@/domain/errors';
+import { AuthToken } from '#/domain/entities';
+import type { LoadUserRepository, LoadRoleRepository } from '#/domain/contracts/repositories';
+import type { HasherComparer, JwtTokenGenerator } from '#/domain/contracts/gateways';
+import { InvalidCredentialsError } from '#/domain/errors';
 
 type Input = { email: string; password: string };
 type Output = { authToken: string; email: string; name: string };

@@ -1,7 +1,7 @@
-import { EmailAlreadyExistsError, NonexistentRoleError } from '@/domain/errors';
-import { CreateUserController, Controller } from '@/application/controllers';
-import { ForbiddenError } from '@/application/errors';
-import { RequiredEmailValidator, RequiredStringValidator } from '@/application/validation';
+import { EmailAlreadyExistsError, NonexistentRoleError } from '#/domain/errors';
+import { CreateUserController, Controller } from '#/application/controllers';
+import { ForbiddenError } from '#/application/errors';
+import { RequiredEmailValidator, RequiredStringValidator } from '#/application/validation';
 
 describe('CreateUserController', () => {
   let sut: CreateUserController;

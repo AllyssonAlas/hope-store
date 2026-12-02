@@ -1,8 +1,8 @@
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { Product } from '@/domain/entities';
-import { setupCreateProduct, type CreateProduct } from '@/domain/usecases';
-import type { CreateProductRepository } from '@/domain/contracts/repositories';
+import { Product } from '#/domain/entities';
+import { setupCreateProduct, type CreateProduct } from '#/domain/usecases';
+import type { CreateProductRepository } from '#/domain/contracts/repositories';
 
 describe('CreateProduct', () => {
   let sut: CreateProduct;

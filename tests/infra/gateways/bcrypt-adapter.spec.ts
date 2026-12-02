@@ -11,7 +11,7 @@ jest.unstable_mockModule('bcrypt', () => ({
 }));
 
 const { default: bcrypt } = await import('bcrypt');
-const { BcryptAdapter } = await import('@/infra/gateways');
+const { BcryptAdapter } = await import('#/infra/gateways');
 
 describe('BcryptAdapter', () => {
   let sut: InstanceType<typeof BcryptAdapter>;

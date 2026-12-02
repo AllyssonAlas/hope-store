@@ -1,5 +1,5 @@
-import { AuthorizationMiddleware } from '@/application/middlewares';
-import { UnauthorizedError, ForbiddenError } from '@/application/errors';
+import { AuthorizationMiddleware } from '#/application/middlewares';
+import { UnauthorizedError, ForbiddenError } from '#/application/errors';
 
 describe('AuthorizationMiddleware', () => {
   let sut: AuthorizationMiddleware;

@@ -1,14 +1,14 @@
 import { jest } from '@jest/globals';
 import request from 'supertest';
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import { app } from '@/main/config/app';
+import { app } from '#/main/config/app';
 
-import { mockAuthorizationToken } from '@/tests/main/mocks';
+import { mockAuthorizationToken } from '#/tests/main/mocks';
 
 const getAddressSpy = jest.fn();
 
-jest.unstable_mockModule('@/infra/gateways/postal-code-api', () => ({
+jest.unstable_mockModule('#/infra/gateways/postal-code-api', () => ({
   PostalCodeApi: jest.fn().mockImplementation(() => ({
     getAddress: getAddressSpy,
   })),

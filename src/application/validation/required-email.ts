@@ -1,4 +1,4 @@
-import { InvalidRequiredParamError } from '@/application/errors';
+import { InvalidRequiredParamError } from '#/application/errors';
 
 export class RequiredEmailValidator {
   constructor(

@@ -1,10 +1,10 @@
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { User } from '@/domain/entities';
-import { setupCreateUser, type CreateUser } from '@/domain/usecases';
-import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import type { HasherGenerator } from '@/domain/contracts/gateways';
-import { EmailAlreadyExistsError, NonexistentRoleError } from '@/domain/errors';
+import { User } from '#/domain/entities';
+import { setupCreateUser, type CreateUser } from '#/domain/usecases';
+import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '#/domain/contracts/repositories';
+import type { HasherGenerator } from '#/domain/contracts/gateways';
+import { EmailAlreadyExistsError, NonexistentRoleError } from '#/domain/errors';
 
 describe('CreateUser', () => {
   let sut: CreateUser;

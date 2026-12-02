@@ -1,5 +1,5 @@
-import { RequiredIntegerValidator } from '@/application/validation';
-import { RequiredParamError } from '@/application/errors';
+import { RequiredIntegerValidator } from '#/application/validation';
+import { RequiredParamError } from '#/application/errors';
 
 describe('RequiredIntegerValidator', () => {
   it('Should return RequiredParamError if value is empty', () => {

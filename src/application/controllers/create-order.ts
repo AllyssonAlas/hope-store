@@ -1,7 +1,7 @@
-import type { CreateOrder } from '@/domain/usecases';
-import { Controller } from '@/application/controllers';
-import { ValidationBuilder as Builder, type Validator } from '@/application/validation';
-import { type HttpResponse, badRequest, ok } from '@/application/helpers';
+import type { CreateOrder } from '#/domain/usecases';
+import { Controller } from '#/application/controllers';
+import { ValidationBuilder as Builder, type Validator } from '#/application/validation';
+import { type HttpResponse, badRequest, ok } from '#/application/helpers';
 
 type HttpRequest = {
   userId: string;

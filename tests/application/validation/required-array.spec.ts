@@ -1,5 +1,5 @@
-import { RequiredArrayValidator } from '@/application/validation';
-import { InvalidRequiredParamError } from '@/application/errors';
+import { RequiredArrayValidator } from '#/application/validation';
+import { InvalidRequiredParamError } from '#/application/errors';
 
 describe('RequiredArrayValidator', () => {
   it('Should return InvalidRequiredParamError if value is not an array', () => {

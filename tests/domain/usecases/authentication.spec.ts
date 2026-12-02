@@ -1,10 +1,10 @@
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { setupAuthentication, type Authentication } from '@/domain/usecases';
-import { AuthToken } from '@/domain/entities';
-import type { LoadUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import type { HasherComparer, JwtTokenGenerator } from '@/domain/contracts/gateways';
-import { InvalidCredentialsError } from '@/domain/errors';
+import { setupAuthentication, type Authentication } from '#/domain/usecases';
+import { AuthToken } from '#/domain/entities';
+import type { LoadUserRepository, LoadRoleRepository } from '#/domain/contracts/repositories';
+import type { HasherComparer, JwtTokenGenerator } from '#/domain/contracts/gateways';
+import { InvalidCredentialsError } from '#/domain/errors';
 
 describe('Authentication', () => {
   let sut: Authentication;

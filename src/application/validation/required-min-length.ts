@@ -1,4 +1,4 @@
-import { InvalidRequiredMinLengthError } from '@/application/errors';
+import { InvalidRequiredMinLengthError } from '#/application/errors';
 
 export class RequiredMinLengthValidator {
   constructor(

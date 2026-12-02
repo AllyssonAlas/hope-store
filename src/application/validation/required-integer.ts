@@ -1,4 +1,4 @@
-import { RequiredParamError } from '@/application/errors';
+import { RequiredParamError } from '#/application/errors';
 
 export class RequiredIntegerValidator {
   constructor(

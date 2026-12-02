@@ -1,11 +1,11 @@
 import request from 'supertest';
 import { sign } from 'jsonwebtoken';
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import { AuthToken } from '@/domain/entities';
-import { app } from '@/main/config/app';
-import { env } from '@/main/config/env';
-import { ForbiddenError } from '@/application/errors';
+import { AuthToken } from '#/domain/entities';
+import { app } from '#/main/config/app';
+import { env } from '#/main/config/env';
+import { ForbiddenError } from '#/application/errors';
 
 describe('User Routes', () => {
   describe('/POST /user/create', () => {

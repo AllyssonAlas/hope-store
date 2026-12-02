@@ -6,14 +6,13 @@
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "paths": {
-      "@/*": ["./src/*"],
-      "@/tests/*": ["./tests/*"]
-    },
     "outDir": "./dist",
-    "rootDir": "./",
     "skipLibCheck": true,
     "sourceMap": true,
+    "paths": {
+      "#/*": ["./src/*"],
+      "#/tests/*": ["./tests/*"]
+    },
     "target": "ES2023",
     "rootDirs": ["src", "tests"],
     "strict": true,

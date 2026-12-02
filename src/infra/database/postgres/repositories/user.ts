@@ -1,6 +1,6 @@
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import type { LoadUserRepository, SaveUserRepository } from '@/domain/contracts/repositories';
+import type { LoadUserRepository, SaveUserRepository } from '#/domain/contracts/repositories';
 
 export class PgUserRepository implements LoadUserRepository, SaveUserRepository {
   async load({ email }: LoadUserRepository.Input): Promise<LoadUserRepository.Output> {

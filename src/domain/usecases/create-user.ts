@@ -1,7 +1,7 @@
-import { User } from '@/domain/entities';
-import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '@/domain/contracts/repositories';
-import type { HasherGenerator } from '@/domain/contracts/gateways';
-import { EmailAlreadyExistsError, NonexistentRoleError } from '@/domain/errors';
+import { User } from '#/domain/entities';
+import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from '#/domain/contracts/repositories';
+import type { HasherGenerator } from '#/domain/contracts/gateways';
+import { EmailAlreadyExistsError, NonexistentRoleError } from '#/domain/errors';
 
 type Setup = (
   userRepo: LoadUserRepository & SaveUserRepository,

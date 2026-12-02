@@ -1,4 +1,4 @@
-import { PostalCodeApi, AxiosHttpClient } from '@/infra/gateways';
+import { PostalCodeApi, AxiosHttpClient } from '#/infra/gateways';
 
 describe('Postal Code Api Integration Tests', () => {
   let axiosClient: AxiosHttpClient;

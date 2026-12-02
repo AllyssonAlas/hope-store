@@ -1,6 +1,6 @@
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import type { CreateProductRepository, LoadProductsListRepository } from '@/domain/contracts/repositories';
+import type { CreateProductRepository, LoadProductsListRepository } from '#/domain/contracts/repositories';
 
 export class PgProductRepository implements CreateProductRepository, LoadProductsListRepository {
   async create(input: CreateProductRepository.Input): Promise<void> {

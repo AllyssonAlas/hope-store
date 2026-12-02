@@ -1,6 +1,6 @@
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import { PgProductRepository } from '@/infra/database/postgres/repositories';
+import { PgProductRepository } from '#/infra/database/postgres/repositories';
 
 describe('PgProductRepository', () => {
   let sut: PgProductRepository;

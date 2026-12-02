@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 
-import type { JwtTokenGenerator, JwtTokenValidator } from '@/domain/contracts/gateways';
+import type { JwtTokenGenerator, JwtTokenValidator } from '#/domain/contracts/gateways';
 
 export class JwtTokenHandler implements JwtTokenGenerator, JwtTokenValidator {
   constructor(private readonly secret: string) {}

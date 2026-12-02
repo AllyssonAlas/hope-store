@@ -1,7 +1,7 @@
-import { Controller } from '@/application/controllers';
-import { ServerError } from '@/application/errors';
-import type { HttpResponse } from '@/application/helpers';
-import { ValidationComposite } from '@/application/validation';
+import { Controller } from '#/application/controllers';
+import { ServerError } from '#/application/errors';
+import type { HttpResponse } from '#/application/helpers';
+import { ValidationComposite } from '#/application/validation';
 
 class ControllerStub extends Controller {
   output: HttpResponse = {

@@ -1,6 +1,6 @@
-import { CreateOrderController, Controller } from '@/application/controllers';
-import { RequiredStringValidator, RequiredArrayValidator, RequiredEmailValidator } from '@/application/validation';
-import { InvalidAddressError } from '@/domain/errors';
+import { CreateOrderController, Controller } from '#/application/controllers';
+import { RequiredStringValidator, RequiredArrayValidator, RequiredEmailValidator } from '#/application/validation';
+import { InvalidAddressError } from '#/domain/errors';
 
 describe('CreateOrderController', () => {
   let sut: CreateOrderController;

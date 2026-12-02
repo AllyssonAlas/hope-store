@@ -2,8 +2,8 @@ import type { NextFunction, Request, Response, RequestHandler } from 'express';
 import { getMockReq, getMockRes } from '@jest-mock/express';
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import type { Middleware } from '@/application/middlewares';
-import { adaptExpressMiddleware } from '@/main/adapters';
+import type { Middleware } from '#/application/middlewares';
+import { adaptExpressMiddleware } from '#/main/adapters';
 
 describe('ExpressMiddleware', () => {
   let sut: RequestHandler;

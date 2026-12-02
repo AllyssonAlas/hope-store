@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 
-import type { HasherGenerator, HasherComparer } from '@/domain/contracts/gateways';
+import type { HasherGenerator, HasherComparer } from '#/domain/contracts/gateways';
 
 export class BcryptAdapter implements HasherGenerator, HasherComparer {
   constructor(private readonly salt: number) {}

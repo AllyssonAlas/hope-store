@@ -1,4 +1,4 @@
-import type { Validator } from '@/application/validation';
+import type { Validator } from '#/application/validation';
 
 export class ValidationComposite implements Validator {
   constructor(private readonly validators: Validator[]) {}

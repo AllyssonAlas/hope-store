@@ -1,11 +1,11 @@
-import { CreateProductController, Controller } from '@/application/controllers';
+import { CreateProductController, Controller } from '#/application/controllers';
 import {
   RequiredStringValidator,
   RequiredMinLengthValidator,
   RequiredNumberValidator,
   RequiredMinValueValidator,
   RequiredIntegerValidator,
-} from '@/application/validation';
+} from '#/application/validation';
 
 describe('CreateProductController', () => {
   let sut: CreateProductController;

@@ -1,5 +1,5 @@
-import { Product } from '@/domain/entities';
-import type { CreateProductRepository } from '@/domain/contracts/repositories';
+import { Product } from '#/domain/entities';
+import type { CreateProductRepository } from '#/domain/contracts/repositories';
 
 type Input = {
   name: string;

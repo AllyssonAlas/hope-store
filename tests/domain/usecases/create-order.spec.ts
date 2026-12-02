@@ -1,10 +1,10 @@
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { Order } from '@/domain/entities';
-import { setupCreateOrder, type CreateOrder } from '@/domain/usecases';
-import type { LoadProductsListRepository, SaveOrderRepository } from '@/domain/contracts/repositories';
-import type { PostalCode } from '@/domain/contracts/gateways';
-import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '@/domain/errors';
+import { Order } from '#/domain/entities';
+import { setupCreateOrder, type CreateOrder } from '#/domain/usecases';
+import type { LoadProductsListRepository, SaveOrderRepository } from '#/domain/contracts/repositories';
+import type { PostalCode } from '#/domain/contracts/gateways';
+import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '#/domain/errors';
 
 describe('CreateProduct', () => {
   let sut: CreateOrder;

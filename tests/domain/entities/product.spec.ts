@@ -1,4 +1,4 @@
-import { Product } from '@/domain/entities';
+import { Product } from '#/domain/entities';
 
 describe('Product', () => {
   it('Should create a product', () => {

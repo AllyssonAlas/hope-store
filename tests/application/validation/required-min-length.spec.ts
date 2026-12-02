@@ -1,5 +1,5 @@
-import { RequiredMinLengthValidator } from '@/application/validation';
-import { InvalidRequiredMinLengthError } from '@/application/errors';
+import { RequiredMinLengthValidator } from '#/application/validation';
+import { InvalidRequiredMinLengthError } from '#/application/errors';
 
 describe('RequiredMinLengthValidator', () => {
   it('Should return InvalidRequiredMinLengthError if value is empty', () => {

@@ -7,7 +7,7 @@ import {
   RequiredMinValueValidator,
   RequiredArrayValidator,
   ValidationBuilder,
-} from '@/application/validation';
+} from '#/application/validation';
 
 describe('ValidationBuilder', () => {
   it('Should return a RequiredStringValidator', () => {

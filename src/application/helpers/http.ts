@@ -1,4 +1,4 @@
-import { UnauthorizedError, ForbiddenError, ServerError } from '@/application/errors';
+import { UnauthorizedError, ForbiddenError, ServerError } from '#/application/errors';
 
 export type HttpResponse<T = any> = {
   data: T;

@@ -1,4 +1,4 @@
-import { User } from '@/domain/entities';
+import { User } from '#/domain/entities';
 
 describe('User', () => {
   it('Should create an user', () => {

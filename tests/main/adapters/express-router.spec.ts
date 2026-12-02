@@ -2,8 +2,8 @@ import type { Request, Response, RequestHandler, NextFunction } from 'express';
 import { getMockReq, getMockRes } from '@jest-mock/express';
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import type { Controller } from '@/application/controllers';
-import { adaptExpressRoute } from '@/main/adapters';
+import type { Controller } from '#/application/controllers';
+import { adaptExpressRoute } from '#/main/adapters';
 
 describe('ExpressRouter', () => {
   let sut: RequestHandler;

@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 
-import type { Controller } from '@/application/controllers';
+import type { Controller } from '#/application/controllers';
 
 export const adaptExpressRoute = (controller: Controller): RequestHandler => {
   return async (req, res) => {

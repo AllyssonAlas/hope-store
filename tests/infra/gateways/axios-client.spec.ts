@@ -10,7 +10,7 @@ jest.unstable_mockModule('axios', () => ({
 }));
 
 const { default: axios } = await import('axios');
-const { AxiosHttpClient } = await import('@/infra/gateways');
+const { AxiosHttpClient } = await import('#/infra/gateways');
 
 describe('AxiosHttpClient', () => {
   let sut: InstanceType<typeof AxiosHttpClient>;

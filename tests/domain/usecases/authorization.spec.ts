@@ -1,8 +1,8 @@
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-import { setupAuthorization, type Authorization } from '@/domain/usecases';
-import type { JwtTokenValidator } from '@/domain/contracts/gateways';
-import { InvalidTokenError, RequiredPermissionError } from '@/domain/errors';
+import { setupAuthorization, type Authorization } from '#/domain/usecases';
+import type { JwtTokenValidator } from '#/domain/contracts/gateways';
+import { InvalidTokenError, RequiredPermissionError } from '#/domain/errors';
 
 describe('Authorization', () => {
   let sut: Authorization;

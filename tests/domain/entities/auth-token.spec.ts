@@ -1,4 +1,4 @@
-import { AuthToken } from '@/domain/entities';
+import { AuthToken } from '#/domain/entities';
 
 describe('AuthToken', () => {
   it('Should expire in 3600000 ms', () => {

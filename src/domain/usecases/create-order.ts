@@ -1,7 +1,7 @@
-import { Order } from '@/domain/entities';
-import type { LoadProductsListRepository, SaveOrderRepository } from '@/domain/contracts/repositories';
-import type { PostalCode } from '@/domain/contracts/gateways';
-import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '@/domain/errors';
+import { Order } from '#/domain/entities';
+import type { LoadProductsListRepository, SaveOrderRepository } from '#/domain/contracts/repositories';
+import type { PostalCode } from '#/domain/contracts/gateways';
+import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '#/domain/errors';
 
 type Input = {
   userId: string;

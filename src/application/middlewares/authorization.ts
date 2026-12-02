@@ -1,7 +1,7 @@
-import type { Authorization as Authorize } from '@/domain/usecases';
-import { unauthorized, forbidden, type HttpResponse, ok } from '@/application/helpers';
-import type { Middleware } from '@/application/middlewares';
-import { RequiredStringValidator } from '@/application/validation';
+import type { Authorization as Authorize } from '#/domain/usecases';
+import { unauthorized, forbidden, type HttpResponse, ok } from '#/application/helpers';
+import type { Middleware } from '#/application/middlewares';
+import { RequiredStringValidator } from '#/application/validation';
 
 type HttpRequest = {
   authorization: string;

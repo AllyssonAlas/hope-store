@@ -1,5 +1,5 @@
-import type { PostalCode } from '@/domain/contracts/gateways';
-import type { HttpGetClient } from '@/infra/contracts/gateways';
+import type { PostalCode } from '#/domain/contracts/gateways';
+import type { HttpGetClient } from '#/infra/contracts/gateways';
 
 type ApiAddress = {
   cep: string;

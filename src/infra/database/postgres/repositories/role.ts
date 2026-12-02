@@ -1,6 +1,6 @@
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import type { LoadRoleRepository } from '@/domain/contracts/repositories';
+import type { LoadRoleRepository } from '#/domain/contracts/repositories';
 
 export class PgRoleRepository implements LoadRoleRepository {
   async load({ name }: LoadRoleRepository.Input): Promise<LoadRoleRepository.Output> {

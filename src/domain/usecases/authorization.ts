@@ -1,5 +1,5 @@
-import type { JwtTokenValidator } from '@/domain/contracts/gateways';
-import { InvalidTokenError, RequiredPermissionError } from '@/domain/errors';
+import type { JwtTokenValidator } from '#/domain/contracts/gateways';
+import { InvalidTokenError, RequiredPermissionError } from '#/domain/errors';
 
 type Input = { token: string; requiredPermission: string };
 type Output = { userId: string };

@@ -7,7 +7,7 @@ import {
   RequiredMinValueValidator,
   RequiredArrayValidator,
   type Validator,
-} from '@/application/validation';
+} from '#/application/validation';
 
 export class ValidationBuilder {
   private constructor(

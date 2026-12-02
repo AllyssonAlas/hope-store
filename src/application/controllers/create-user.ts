@@ -1,7 +1,7 @@
-import type { CreateUser, Authentication } from '@/domain/usecases';
-import { type HttpResponse, forbidden, ok } from '@/application/helpers';
-import { ValidationBuilder as Builder, type Validator } from '@/application/validation';
-import { Controller } from '@/application/controllers';
+import type { CreateUser, Authentication } from '#/domain/usecases';
+import { type HttpResponse, forbidden, ok } from '#/application/helpers';
+import { ValidationBuilder as Builder, type Validator } from '#/application/validation';
+import { Controller } from '#/application/controllers';
 
 type HttpRequest = {
   name: string;

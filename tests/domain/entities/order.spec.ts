@@ -1,4 +1,4 @@
-import { Order, type Product } from '@/domain/entities';
+import { Order, type Product } from '#/domain/entities';
 
 describe('Order', () => {
   let orderData: any;

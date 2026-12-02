@@ -1,9 +1,9 @@
 import request from 'supertest';
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import { app } from '@/main/config/app';
+import { app } from '#/main/config/app';
 
-import { mockAuthorizationToken } from '@/tests/main/mocks';
+import { mockAuthorizationToken } from '#/tests/main/mocks';
 
 describe('Product Routes', () => {
   describe('/POST /product/create', () => {

@@ -1,5 +1,5 @@
-import { RequiredMinValueValidator } from '@/application/validation';
-import { InvalidRequiredMinValueError } from '@/application/errors';
+import { RequiredMinValueValidator } from '#/application/validation';
+import { InvalidRequiredMinValueError } from '#/application/errors';
 
 describe('RequiredMinValueValidator', () => {
   it('Should return InvalidRequiredMinValueError if value is lesser than minValue', () => {

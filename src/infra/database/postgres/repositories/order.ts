@@ -1,6 +1,6 @@
-import { prisma } from '@/infra/database/postgres/prisma/client';
+import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import type { SaveOrderRepository } from '@/domain/contracts/repositories';
+import type { SaveOrderRepository } from '#/domain/contracts/repositories';
 
 export class PgOrderRepository implements SaveOrderRepository {
   async save({ address, ...rest }: SaveOrderRepository.Input): Promise<SaveOrderRepository.Output> {
