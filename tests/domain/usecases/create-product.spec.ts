@@ -4,8 +4,6 @@ import { Product } from '@/domain/entities';
 import { setupCreateProduct, type CreateProduct } from '@/domain/usecases';
 import type { CreateProductRepository } from '@/domain/contracts/repositories';
 
-jest.mock('@/domain/entities/product');
-
 describe('CreateProduct', () => {
   let sut: CreateProduct;
   let productRepository: MockProxy<CreateProductRepository>;
@@ -33,7 +31,7 @@ describe('CreateProduct', () => {
   it('Should call CreateProductRepository with correct input', async () => {
     await sut(input);
 
-    expect(productRepository.create).toHaveBeenCalledWith(jest.mocked(Product).mock.instances[0]);
+    expect(productRepository.create).toHaveBeenCalledWith(expect.any(Product));
     expect(productRepository.create).toHaveBeenCalledTimes(1);
   });
 

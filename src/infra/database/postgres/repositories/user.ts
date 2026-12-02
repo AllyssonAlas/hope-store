@@ -1,12 +1,10 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import type { LoadUserRepository, SaveUserRepository } from '@/domain/contracts/repositories';
 
 export class PgUserRepository implements LoadUserRepository, SaveUserRepository {
-  private prisma = new PrismaClient();
-
   async load({ email }: LoadUserRepository.Input): Promise<LoadUserRepository.Output> {
-    const user = await this.prisma.user.findFirst({
+    const user = await prisma.user.findFirst({
       where: {
         email,
       },
@@ -15,7 +13,7 @@ export class PgUserRepository implements LoadUserRepository, SaveUserRepository 
   }
 
   async save(input: SaveUserRepository.Input): Promise<SaveUserRepository.Output> {
-    await this.prisma.user.create({
+    await prisma.user.create({
       data: input,
     });
   }

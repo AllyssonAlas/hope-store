@@ -1,12 +1,10 @@
 import { sign } from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { AuthToken } from '@/domain/entities';
 import { env } from '@/main/config/env';
 
 export const mockAuthorizationToken = async (permission: string): Promise<string> => {
-  const prisma = new PrismaClient();
-
   await prisma.role.create({
     data: {
       name: 'any_role_name',

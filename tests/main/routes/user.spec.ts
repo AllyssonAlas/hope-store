@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { sign } from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { AuthToken } from '@/domain/entities';
 import { app } from '@/main/config/app';
@@ -9,12 +9,6 @@ import { ForbiddenError } from '@/application/errors';
 
 describe('User Routes', () => {
   describe('/POST /user/create', () => {
-    let prisma: PrismaClient;
-
-    beforeAll(() => {
-      prisma = new PrismaClient();
-    });
-
     afterEach(async () => {
       await prisma.user.deleteMany({});
       await prisma.role.deleteMany({});

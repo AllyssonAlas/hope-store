@@ -6,8 +6,6 @@ import type { LoadProductsListRepository, SaveOrderRepository } from '@/domain/c
 import type { PostalCode } from '@/domain/contracts/gateways';
 import { ProductNotFoundError, InsufficientProductAmountError, InvalidAddressError } from '@/domain/errors';
 
-jest.mock('@/domain/entities/order');
-
 describe('CreateProduct', () => {
   let sut: CreateOrder;
   let productRepository: MockProxy<LoadProductsListRepository>;
@@ -147,14 +145,14 @@ describe('CreateProduct', () => {
     expect(result).toEqual(new InvalidAddressError());
   });
 
-  it('Should call SaveOrderRespository with correct input', async () => {
+  it('Should call SaveOrderRepository with correct input', async () => {
     await sut(input);
 
-    expect(orderRepository.save).toHaveBeenCalledWith(jest.mocked(Order).mock.instances[0]);
+    expect(orderRepository.save).toHaveBeenCalledWith(expect.any(Order));
     expect(orderRepository.save).toHaveBeenCalledTimes(1);
   });
 
-  it('Should rethrow if SaveOrderRespository throws', async () => {
+  it('Should rethrow if SaveOrderRepository throws', async () => {
     orderRepository.save.mockRejectedValueOnce(new Error('save_order_repository_error'));
 
     const promise = sut(input);

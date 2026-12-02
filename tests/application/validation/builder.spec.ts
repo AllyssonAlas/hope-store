@@ -87,4 +87,15 @@ describe('ValidationBuilder', () => {
 
     expect(validators).toEqual([new RequiredArrayValidator([], 'any_name')]);
   });
+
+  it('Should return no validators for an unsupported required type', () => {
+    const validators = ValidationBuilder.of({
+      value: 'any_value',
+      fieldName: 'any_name',
+    })
+      .required('unsupported')
+      .build();
+
+    expect(validators).toEqual([]);
+  });
 });

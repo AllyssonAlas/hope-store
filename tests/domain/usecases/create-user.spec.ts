@@ -6,8 +6,6 @@ import type { LoadUserRepository, SaveUserRepository, LoadRoleRepository } from 
 import type { HasherGenerator } from '@/domain/contracts/gateways';
 import { EmailAlreadyExistsError, NonexistentRoleError } from '@/domain/errors';
 
-jest.mock('@/domain/entities/user');
-
 describe('CreateUser', () => {
   let sut: CreateUser;
   let userRepository: MockProxy<LoadUserRepository & SaveUserRepository>;
@@ -119,7 +117,7 @@ describe('CreateUser', () => {
   it('Should call SaveUserRepository with correct input', async () => {
     await sut(input);
 
-    expect(userRepository.save).toHaveBeenCalledWith(jest.mocked(User).mock.instances[0]);
+    expect(userRepository.save).toHaveBeenCalledWith(expect.any(User));
     expect(userRepository.save).toHaveBeenCalledTimes(1);
   });
 

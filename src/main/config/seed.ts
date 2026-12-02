@@ -1,10 +1,7 @@
-import './module-alias';
-
-import { PrismaClient } from '@prisma/client';
+import 'dotenv/config';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { permissionsList, rolesList } from '@/main/enums';
-
-const prisma = new PrismaClient();
 
 async function main() {
   await prisma.role.deleteMany({});

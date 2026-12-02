@@ -1,9 +1,7 @@
 import { Controller } from '@/application/controllers';
 import { ServerError } from '@/application/errors';
-import { ValidationComposite } from '@/application/validation';
 import type { HttpResponse } from '@/application/helpers';
-
-jest.mock('@/application/validation/composite');
+import { ValidationComposite } from '@/application/validation';
 
 class ControllerStub extends Controller {
   output: HttpResponse = {
@@ -25,14 +23,10 @@ describe('Controller', () => {
 
   it('Should return 400 if ValidationComposite returns an error', async () => {
     const error = new Error('validation_error');
-    const ValidationCompositeSpy = jest.fn().mockImplementationOnce(() => ({
-      validate: jest.fn().mockReturnValueOnce(error),
-    }));
-    jest.mocked(ValidationComposite).mockImplementationOnce(ValidationCompositeSpy);
+    jest.spyOn(sut, 'buildValidators').mockReturnValue([new ValidationComposite([{ validate: () => error }])]);
 
     const response = await sut.handle('any_value');
 
-    expect(ValidationComposite).toHaveBeenCalledWith([]);
     expect(response).toEqual({ data: error, statusCode: 400 });
   });
 

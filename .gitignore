@@ -2,3 +2,4 @@ node_modules
 dist
 coverage
 .env
+src/infra/database/postgres/prisma/generated/

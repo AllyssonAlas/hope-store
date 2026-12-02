@@ -1,4 +1,4 @@
-import { sign, verify } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 import type { JwtTokenGenerator, JwtTokenValidator } from '@/domain/contracts/gateways';
 
@@ -12,7 +12,7 @@ export class JwtTokenHandler implements JwtTokenGenerator, JwtTokenValidator {
     expirationInMs,
   }: JwtTokenGenerator.Input): Promise<JwtTokenGenerator.Output> {
     const expirationInSeconds = expirationInMs / 1000;
-    const token = sign({ id, role, permissions }, this.secret, {
+    const token = jwt.sign({ id, role, permissions }, this.secret, {
       expiresIn: expirationInSeconds,
     });
     return { token };
@@ -21,7 +21,7 @@ export class JwtTokenHandler implements JwtTokenGenerator, JwtTokenValidator {
   async validate({ token }: JwtTokenValidator.Input): Promise<JwtTokenValidator.Output> {
     let tokenData: any;
     try {
-      tokenData = await verify(token, this.secret);
+      tokenData = await jwt.verify(token, this.secret);
     } catch (error) {
       const jwtErrors = ['TokenExpiredError', 'JsonWebTokenError', 'NotBeforeError'];
       if (error instanceof Error && !jwtErrors.includes(error.name)) {

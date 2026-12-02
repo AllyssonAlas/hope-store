@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { app } from '@/main/config/app';
 
@@ -7,12 +7,6 @@ import { mockAuthorizationToken } from '@/tests/main/mocks';
 
 describe('Product Routes', () => {
   describe('/POST /product/create', () => {
-    let prisma: PrismaClient;
-
-    beforeAll(() => {
-      prisma = new PrismaClient();
-    });
-
     afterEach(async () => {
       await prisma.user.deleteMany({});
       await prisma.role.deleteMany({});

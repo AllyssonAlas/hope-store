@@ -1,11 +1,21 @@
-import jwt from 'jsonwebtoken';
+import { jest } from '@jest/globals';
+import type {} from 'jsonwebtoken';
 
-import { JwtTokenHandler } from '@/infra/gateways';
+const mockedLib = {
+  sign: jest.fn(),
+  verify: jest.fn(),
+};
 
-jest.mock('jsonwebtoken');
+jest.unstable_mockModule('jsonwebtoken', () => ({
+  default: { ...mockedLib },
+  ...mockedLib,
+}));
+
+const { default: jwt } = await import('jsonwebtoken');
+const { JwtTokenHandler } = await import('@/infra/gateways');
 
 describe('JwtTokenHandler', () => {
-  let sut: JwtTokenHandler;
+  let sut: InstanceType<typeof JwtTokenHandler>;
   let fakeJwt: jest.Mocked<typeof jwt>;
   let token: string;
   let secret: string;
@@ -24,6 +34,15 @@ describe('JwtTokenHandler', () => {
       permissions: ['any_permission'],
     };
     token = 'any_token';
+    fakeJwt.sign.mockImplementation(() => token);
+    fakeJwt.verify.mockImplementation(
+      () =>
+        ({
+          id: 'any_user_id',
+          role: 'any_user_role',
+          permissions: ['any_user_permission'],
+        }) as any,
+    );
   });
 
   beforeEach(() => {
@@ -35,7 +54,6 @@ describe('JwtTokenHandler', () => {
 
     beforeAll(() => {
       expirationInMs = 1000;
-      fakeJwt.sign.mockImplementation(() => token);
     });
 
     it('Should call sign with correct input', async () => {
@@ -65,14 +83,6 @@ describe('JwtTokenHandler', () => {
   });
 
   describe('verify', () => {
-    beforeAll(() => {
-      fakeJwt.verify.mockImplementation(() => ({
-        id: 'any_user_id',
-        role: 'any_user_role',
-        permissions: ['any_user_permission'],
-      }));
-    });
-
     test('Should call verify with correct input', async () => {
       await sut.validate({ token });
 

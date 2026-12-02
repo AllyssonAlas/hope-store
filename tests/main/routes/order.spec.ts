@@ -1,25 +1,21 @@
+import { jest } from '@jest/globals';
 import request from 'supertest';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { app } from '@/main/config/app';
 
 import { mockAuthorizationToken } from '@/tests/main/mocks';
 
+const getAddressSpy = jest.fn();
+
+jest.unstable_mockModule('@/infra/gateways/postal-code-api', () => ({
+  PostalCodeApi: jest.fn().mockImplementation(() => ({
+    getAddress: getAddressSpy,
+  })),
+}));
+
 describe('Order Routes', () => {
   describe('/POST /order/create', () => {
-    let prisma: PrismaClient;
-    const getAddressSpy = jest.fn();
-
-    jest.mock('@/infra/gateways/postal-code-api', () => ({
-      PostalCodeApi: jest.fn().mockReturnValue({
-        getAddress: getAddressSpy,
-      }),
-    }));
-
-    beforeAll(() => {
-      prisma = new PrismaClient();
-    });
-
     afterEach(async () => {
       await prisma.user.deleteMany({});
       await prisma.role.deleteMany({});

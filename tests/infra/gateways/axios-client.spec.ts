@@ -1,11 +1,19 @@
-import axios from 'axios';
+import { jest } from '@jest/globals';
 
-import { AxiosHttpClient } from '@/infra/gateways';
+const mockedLib = {
+  get: jest.fn(),
+};
 
-jest.mock('axios');
+jest.unstable_mockModule('axios', () => ({
+  default: mockedLib,
+  ...mockedLib,
+}));
+
+const { default: axios } = await import('axios');
+const { AxiosHttpClient } = await import('@/infra/gateways');
 
 describe('AxiosHttpClient', () => {
-  let sut: AxiosHttpClient;
+  let sut: InstanceType<typeof AxiosHttpClient>;
   let fakeAxios: jest.Mocked<typeof axios>;
   let url: string;
   let params: object;

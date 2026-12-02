@@ -1,19 +1,28 @@
-import bcrypt from 'bcrypt';
+import { jest } from '@jest/globals';
 
-import { BcryptAdapter } from '@/infra/gateways';
+const mockedLib = {
+  hash: jest.fn(),
+  compare: jest.fn(),
+};
 
-jest.mock('bcrypt');
+jest.unstable_mockModule('bcrypt', () => ({
+  default: mockedLib,
+  ...mockedLib,
+}));
+
+const { default: bcrypt } = await import('bcrypt');
+const { BcryptAdapter } = await import('@/infra/gateways');
 
 describe('BcryptAdapter', () => {
-  let sut: BcryptAdapter;
+  let sut: InstanceType<typeof BcryptAdapter>;
   let fakeBcrypt: jest.Mocked<typeof bcrypt>;
   let salt: 12;
   let plaintext: string;
 
   beforeAll(() => {
     fakeBcrypt = bcrypt as jest.Mocked<typeof bcrypt>;
-    fakeBcrypt.hash.mockImplementation(() => 'hashed_string');
-    fakeBcrypt.compare.mockImplementation(() => true);
+    fakeBcrypt.hash.mockResolvedValue('hashed_string');
+    fakeBcrypt.compare.mockResolvedValue(true);
     plaintext = 'any_plaintext';
     salt = 12;
   });

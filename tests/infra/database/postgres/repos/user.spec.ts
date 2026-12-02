@@ -1,14 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/infra/database/postgres/prisma/client';
 
 import { PgUserRepository } from '@/infra/database/postgres/repositories';
 
 describe('PgUserRepository', () => {
   let sut: PgUserRepository;
-  let prisma: PrismaClient;
-
-  beforeAll(() => {
-    prisma = new PrismaClient();
-  });
 
   beforeEach(async () => {
     sut = new PgUserRepository();
