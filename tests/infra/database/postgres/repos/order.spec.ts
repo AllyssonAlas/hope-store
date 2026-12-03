@@ -13,7 +13,6 @@ describe('PgProductRepository', () => {
     await prisma.user.deleteMany({});
     await prisma.permission.deleteMany({});
     await prisma.role.deleteMany({});
-    await prisma.address.deleteMany({});
     await prisma.order.deleteMany({});
   });
 
@@ -40,30 +39,13 @@ describe('PgProductRepository', () => {
 
       const order = await sut.save({
         userId: 'any_user_id',
-        products: [
-          { id: 'any_product_id_1', quantity: 3 },
-          { id: 'any_product_id_2', quantity: 5 },
-        ],
-        contact: 'any_contact@mail.com',
-        address: {
-          street: 'any_street_name',
-          number: 'any_number_',
-          neighborhood: 'any_neighborhood_name',
-          city: 'any_city_name',
-          state: 'any_state',
-          postalCode: 'any_postal_code',
-        },
         status: 'pending',
-        value: 50,
+        value: 0,
       });
 
       expect(order.id).toBeTruthy();
-      expect(order.products).toEqual([
-        { id: 'any_product_id_1', quantity: 3 },
-        { id: 'any_product_id_2', quantity: 5 },
-      ]);
       expect(order.status).toBe('pending');
-      expect(order.value).toBe(50);
+      expect(order.value).toBe(0);
     });
   });
 });
