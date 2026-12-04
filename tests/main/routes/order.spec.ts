@@ -6,14 +6,18 @@ import { app } from '#/main/config/app';
 import { mockAuthorizationToken } from '#/tests/main/mocks';
 
 describe('Order Routes', () => {
-  describe('/POST /order/create', () => {
-    afterEach(async () => {
-      await prisma.user.deleteMany({});
-      await prisma.role.deleteMany({});
-      await prisma.permission.deleteMany({});
-      await prisma.order.deleteMany({});
-    });
+  afterEach(async () => {
+    await prisma.user.deleteMany({});
+    await prisma.role.deleteMany({});
+    await prisma.permission.deleteMany({});
+    await prisma.order.deleteMany({});
+  });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
+  describe('/POST /order/create', () => {
     it('Should return 200 on success', async () => {
       const authorization = await mockAuthorizationToken('create_order');
 

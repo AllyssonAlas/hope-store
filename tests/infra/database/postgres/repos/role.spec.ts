@@ -14,6 +14,10 @@ describe('PgRoleRepository', () => {
     await prisma.permission.deleteMany({});
   });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
   describe('load', () => {
     it('Should return a role if name exists', async () => {
       await prisma.role.create({

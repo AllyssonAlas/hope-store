@@ -16,6 +16,10 @@ describe('PgProductRepository', () => {
     await prisma.order.deleteMany({});
   });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
   describe('save', () => {
     it('Should save an order', async () => {
       await prisma.role.create({

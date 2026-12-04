@@ -13,6 +13,10 @@ describe('PgProductRepository', () => {
     await prisma.product.deleteMany({});
   });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
   describe('create', () => {
     it('Should return an user if email exists', async () => {
       await sut.create({

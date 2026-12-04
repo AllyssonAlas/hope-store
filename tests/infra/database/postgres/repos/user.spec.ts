@@ -15,6 +15,10 @@ describe('PgUserRepository', () => {
     await prisma.permission.deleteMany({});
   });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
   describe('load', () => {
     it('Should return an user if email exists', async () => {
       await prisma.role.create({

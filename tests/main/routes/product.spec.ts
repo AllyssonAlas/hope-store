@@ -6,14 +6,18 @@ import { app } from '#/main/config/app';
 import { mockAuthorizationToken } from '#/tests/main/mocks';
 
 describe('Product Routes', () => {
-  describe('/POST /product/create', () => {
-    afterEach(async () => {
-      await prisma.user.deleteMany({});
-      await prisma.role.deleteMany({});
-      await prisma.permission.deleteMany({});
-      await prisma.product.deleteMany({});
-    });
+  afterEach(async () => {
+    await prisma.user.deleteMany({});
+    await prisma.role.deleteMany({});
+    await prisma.permission.deleteMany({});
+    await prisma.product.deleteMany({});
+  });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
+  describe('/POST /product/create', () => {
     it('Should return 204 on success', async () => {
       const authorization = await mockAuthorizationToken('create_product');
 

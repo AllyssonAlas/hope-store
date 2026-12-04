@@ -8,13 +8,17 @@ import { env } from '#/main/config/env';
 import { ForbiddenError } from '#/application/errors';
 
 describe('User Routes', () => {
-  describe('/POST /user/create', () => {
-    afterEach(async () => {
-      await prisma.user.deleteMany({});
-      await prisma.role.deleteMany({});
-      await prisma.permission.deleteMany({});
-    });
+  afterEach(async () => {
+    await prisma.user.deleteMany({});
+    await prisma.role.deleteMany({});
+    await prisma.permission.deleteMany({});
+  });
 
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
+
+  describe('/POST /user/create', () => {
     it('Should return 200 on success', async () => {
       await prisma.role.create({
         data: {
