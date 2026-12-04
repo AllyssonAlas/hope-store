@@ -49,10 +49,10 @@ describe('BcryptAdapter', () => {
       await expect(promise).rejects.toThrow();
     });
 
-    test('Should return a hashed string on succes', async () => {
+    test('Should return a hashed string on success', async () => {
       const result = await sut.generate({ plaintext: 'any_string' });
 
-      expect(result).toEqual({ ciphertext: 'hashed_string' });
+      expect(result).toEqual({ cipherText: 'hashed_string' });
     });
   });
 

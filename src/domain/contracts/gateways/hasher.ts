@@ -8,7 +8,7 @@ export namespace HasherGenerator {
   };
 
   export type Output = {
-    ciphertext: string;
+    cipherText: string;
   };
 }
 

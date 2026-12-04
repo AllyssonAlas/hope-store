@@ -21,11 +21,11 @@ export const setupCreateUser: Setup = (userRepo, roleRepo, hasher) => {
     if (!roleData) {
       throw new NonexistentRoleError();
     }
-    const { ciphertext } = await hasher.generate({ plaintext: password });
+    const { cipherText } = await hasher.generate({ plaintext: password });
     const userData = new User({
       ...inputData,
       role: roleData.name,
-      password: ciphertext,
+      password: cipherText,
       email,
     });
     await userRepo.save(userData);

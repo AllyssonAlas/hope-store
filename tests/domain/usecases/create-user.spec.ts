@@ -29,7 +29,7 @@ describe('CreateUser', () => {
     });
     hasherGenerator = mock();
     hasherGenerator.generate.mockResolvedValue({
-      ciphertext: 'any_hashed_password',
+      cipherText: 'any_hashed_password',
     });
     input = {
       name: 'any_user_name',
