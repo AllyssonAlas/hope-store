@@ -13,6 +13,7 @@ describe('CreateProductController', () => {
   let request: {
     name: string;
     description: string;
+    brand: string;
     price: number;
     quantity: number;
   };
@@ -22,6 +23,7 @@ describe('CreateProductController', () => {
     request = {
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 10.5,
       quantity: 50,
     };
@@ -42,6 +44,7 @@ describe('CreateProductController', () => {
       new RequiredStringValidator(request.name, 'name'),
       new RequiredStringValidator(request.description, 'description'),
       new RequiredMinLengthValidator(10, request.description, 'description'),
+      new RequiredStringValidator(request.brand, 'brand'),
       new RequiredNumberValidator(request.price, 'price'),
       new RequiredIntegerValidator(request.quantity, 'quantity'),
       new RequiredMinValueValidator(1, request.quantity, 'quantity'),
@@ -54,6 +57,7 @@ describe('CreateProductController', () => {
     expect(createProduct).toHaveBeenCalledWith({
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 10.5,
       quantity: 50,
     });
