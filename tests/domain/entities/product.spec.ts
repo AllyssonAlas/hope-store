@@ -5,6 +5,7 @@ describe('Product', () => {
     const productData = {
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 1,
       quantity: 1,
     };
@@ -14,6 +15,7 @@ describe('Product', () => {
     expect(sut).toEqual({
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 1,
       quantity: 1,
     });
@@ -24,6 +26,7 @@ describe('Product', () => {
       id: 'any_product_id',
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 1,
       quantity: 1,
     };
@@ -34,6 +37,7 @@ describe('Product', () => {
       id: 'any_product_id',
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 1,
       quantity: 1,
     });

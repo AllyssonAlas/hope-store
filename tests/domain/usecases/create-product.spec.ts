@@ -2,30 +2,41 @@ import { mock, type MockProxy } from 'jest-mock-extended';
 
 import { Product } from '#/domain/entities';
 import { setupCreateProduct, type CreateProduct } from '#/domain/usecases';
-import type { CreateProductRepository } from '#/domain/contracts/repositories';
+import type { LoadBrandByNameRepository, CreateProductRepository } from '#/domain/contracts/repositories';
 
 describe('CreateProduct', () => {
   let sut: CreateProduct;
+  let brandRepository: MockProxy<LoadBrandByNameRepository>;
   let productRepository: MockProxy<CreateProductRepository>;
   let input: {
     name: string;
     description: string;
+    brand: string;
     price: number;
     quantity: number;
   };
 
   beforeAll(() => {
+    brandRepository = mock();
     productRepository = mock();
     input = {
       name: 'any_product_name',
       description: 'any_product_description',
+      brand: 'any_brand_name',
       price: 10,
       quantity: 2,
     };
   });
 
   beforeEach(() => {
-    sut = setupCreateProduct(productRepository);
+    sut = setupCreateProduct(brandRepository, productRepository);
+  });
+
+  it('Should call LoadBrandByNameRepository with correct input', async () => {
+    await sut(input);
+
+    expect(brandRepository.loadByName).toHaveBeenCalledWith({ name: input.brand });
+    expect(brandRepository.loadByName).toHaveBeenCalledTimes(1);
   });
 
   it('Should call CreateProductRepository with correct input', async () => {
