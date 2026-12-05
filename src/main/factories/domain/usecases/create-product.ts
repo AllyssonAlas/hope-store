@@ -1,6 +1,6 @@
 import { setupCreateProduct, type CreateProduct } from '#/domain/usecases';
-import { makePgProductRepo } from '#/main/factories/infra/repositories/postgres';
+import { makePgBrandRepo, makePgProductRepo } from '#/main/factories/infra/repositories/postgres';
 
 export const makeCreateProductUsecase = (): CreateProduct => {
-  return setupCreateProduct(makePgProductRepo());
+  return setupCreateProduct(makePgBrandRepo(), makePgProductRepo());
 };
