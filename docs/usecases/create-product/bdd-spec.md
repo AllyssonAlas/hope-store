@@ -17,3 +17,9 @@
 - Given some provided data is invalid
 - When a new product registration is requested
 - Then the system shall send a invalid data error to the requester
+
+### 4. Scenario: Brand does not exist
+- Given some brand name does not exist
+- When a new product registration is requested
+- Then the system shall send a brand does not exist error to the requester
+
