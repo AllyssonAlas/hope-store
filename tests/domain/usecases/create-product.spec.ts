@@ -39,6 +39,14 @@ describe('CreateProduct', () => {
     expect(brandRepository.loadByName).toHaveBeenCalledTimes(1);
   });
 
+  it('Should rethrow if LoadBrandByNameRepository throws', async () => {
+    brandRepository.loadByName.mockRejectedValueOnce(new Error('load_brand_by_name_repository_error'));
+
+    const promise = sut(input);
+
+    await expect(promise).rejects.toThrow('load_brand_by_name_repository_error');
+  });
+
   it('Should call CreateProductRepository with correct input', async () => {
     await sut(input);
 
