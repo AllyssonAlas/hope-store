@@ -3,6 +3,7 @@ import { mock, type MockProxy } from 'jest-mock-extended';
 import { Product } from '#/domain/entities';
 import { setupCreateProduct, type CreateProduct } from '#/domain/usecases';
 import type { LoadBrandByNameRepository, CreateProductRepository } from '#/domain/contracts/repositories';
+import { BrandNotExistsError } from '#/domain/errors';
 
 describe('CreateProduct', () => {
   let sut: CreateProduct;
@@ -18,6 +19,11 @@ describe('CreateProduct', () => {
 
   beforeAll(() => {
     brandRepository = mock();
+    brandRepository.loadByName.mockResolvedValue({
+      id: 'any_brand_id',
+      name: 'any_brand_name',
+      description: 'any_brand_description',
+    });
     productRepository = mock();
     input = {
       name: 'any_product_name',
@@ -45,6 +51,14 @@ describe('CreateProduct', () => {
     const promise = sut(input);
 
     await expect(promise).rejects.toThrow('load_brand_by_name_repository_error');
+  });
+
+  it('Should throw BrandNameAlreadyExistsError if LoadBrandByNameRepository returns a brand', async () => {
+    brandRepository.loadByName.mockResolvedValueOnce(null);
+
+    const promise = sut(input);
+
+    await expect(promise).rejects.toThrow(new BrandNotExistsError());
   });
 
   it('Should call CreateProductRepository with correct input', async () => {
