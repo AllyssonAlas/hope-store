@@ -6,6 +6,8 @@ import {
   RequiredMinValueValidator,
   RequiredIntegerValidator,
 } from '#/application/validation';
+import { BrandNotExistsError } from '#/domain/errors';
+import { ForbiddenError } from '#/application/errors';
 
 describe('CreateProductController', () => {
   let sut: CreateProductController;
@@ -62,6 +64,17 @@ describe('CreateProductController', () => {
       quantity: 50,
     });
     expect(createProduct).toHaveBeenCalledTimes(1);
+  });
+
+  it('Should return 403 if CreateUser throws BrandNotExistsError', async () => {
+    createProduct.mockRejectedValueOnce(new BrandNotExistsError());
+
+    const response = await sut.handle(request);
+
+    expect(response).toEqual({
+      data: new ForbiddenError(),
+      statusCode: 403,
+    });
   });
 
   it('Should return 204 on success', async () => {
