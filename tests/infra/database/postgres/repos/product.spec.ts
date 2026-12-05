@@ -11,6 +11,7 @@ describe('PgProductRepository', () => {
 
   afterEach(async () => {
     await prisma.product.deleteMany({});
+    await prisma.brand.deleteMany({});
   });
 
   afterAll(async () => {
@@ -18,10 +19,18 @@ describe('PgProductRepository', () => {
   });
 
   describe('create', () => {
-    it('Should return an user if email exists', async () => {
+    it('Should create a product', async () => {
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
       await sut.create({
         name: 'any_product_name',
         description: 'any_product_description',
+        brand: 'any_brand_name',
         price: 10,
         quantity: 2,
       });
@@ -44,12 +53,20 @@ describe('PgProductRepository', () => {
     it('Should return a product list', async () => {
       const newDate = new Date();
 
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
       await prisma.product.createMany({
         data: [
           {
             id: 'product_id_1',
             name: 'any_product_name',
             description: 'any_product_description',
+            brandName: 'any_brand_name',
             price: 50,
             quantity: 10,
             createdAt: newDate,
@@ -59,6 +76,7 @@ describe('PgProductRepository', () => {
             id: 'product_id_2',
             name: 'any_product_name',
             description: 'any_product_description',
+            brandName: 'any_brand_name',
             price: 10,
             quantity: 50,
             createdAt: newDate,
@@ -76,6 +94,7 @@ describe('PgProductRepository', () => {
           id: 'product_id_1',
           name: 'any_product_name',
           description: 'any_product_description',
+          brand: 'any_brand_name',
           price: 50,
           quantity: 10,
           createdAt: newDate,
@@ -85,6 +104,7 @@ describe('PgProductRepository', () => {
           id: 'product_id_2',
           name: 'any_product_name',
           description: 'any_product_description',
+          brand: 'any_brand_name',
           price: 10,
           quantity: 50,
           createdAt: newDate,
@@ -95,16 +115,22 @@ describe('PgProductRepository', () => {
     });
 
     it('Should return an empty product list', async () => {
-      await prisma.product.createMany({
-        data: [
-          {
-            id: 'product_id_1',
-            name: 'any_product_name',
-            description: 'any_product_description',
-            price: 50,
-            quantity: 10,
-          },
-        ],
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
+      await prisma.product.create({
+        data: {
+          id: 'product_id_1',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brandName: 'any_brand_name',
+          price: 50,
+          quantity: 10,
+        },
       });
 
       const productsList = await sut.loadList({
