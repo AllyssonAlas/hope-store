@@ -11,6 +11,7 @@ describe('Product Routes', () => {
     await prisma.role.deleteMany({});
     await prisma.permission.deleteMany({});
     await prisma.product.deleteMany({});
+    await prisma.brand.deleteMany({});
   });
 
   afterAll(async () => {
@@ -19,11 +20,19 @@ describe('Product Routes', () => {
 
   describe('/POST /product/create', () => {
     it('Should return 204 on success', async () => {
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
       const authorization = await mockAuthorizationToken('create_product');
 
       const { body, status } = await request(app).post('/api/product/create').set('authorization', authorization).send({
         name: 'any_product_name',
         description: 'any_product_description',
+        brand: 'any_brand_name',
         price: 10.5,
         quantity: 50,
       });
@@ -32,10 +41,11 @@ describe('Product Routes', () => {
       expect(body).toEqual({});
     });
 
-    it('Should return 403 on success', async () => {
+    it('Should return 401 on user unauthenticated', async () => {
       const { body, status } = await request(app).post('/api/product/create').send({
         name: 'any_product_name',
         description: 'any_product_description',
+        brand: 'any_brand_name',
         price: 10.5,
         quantity: 50,
       });
