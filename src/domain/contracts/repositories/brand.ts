@@ -7,5 +7,5 @@ export namespace LoadBrandByNameRepository {
     name: string;
   };
 
-  export type Output = void;
+  export type Output = { id: string; name: string; description: string } | null;
 }

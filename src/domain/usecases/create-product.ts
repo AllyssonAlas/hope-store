@@ -1,5 +1,6 @@
 import { Product } from '#/domain/entities';
 import type { LoadBrandByNameRepository, CreateProductRepository } from '#/domain/contracts/repositories';
+import { BrandNotExistsError } from '#/domain/errors';
 
 type Input = {
   name: string;
@@ -13,7 +14,10 @@ type Setup = (brandRepo: LoadBrandByNameRepository, productRepo: CreateProductRe
 
 export const setupCreateProduct: Setup = (brandRepo, productRepo) => {
   return async (input) => {
-    await brandRepo.loadByName({ name: input.brand });
+    const brand = await brandRepo.loadByName({ name: input.brand });
+    if (!brand) {
+      throw new BrandNotExistsError();
+    }
     const product = new Product(input);
     await productRepo.create(product);
   };
