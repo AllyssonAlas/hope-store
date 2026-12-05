@@ -1,6 +1,6 @@
 import type { CreateProduct } from '#/domain/usecases';
 import { ValidationBuilder as Builder, type Validator } from '#/application/validation';
-import { type HttpResponse, noContent } from '#/application/helpers';
+import { type HttpResponse, noContent, forbidden } from '#/application/helpers';
 import { Controller } from '#/application/controllers';
 
 type HttpRequest = {
@@ -19,8 +19,12 @@ export class CreateProductController extends Controller {
   }
 
   async perform(httpRequest: HttpRequest): Promise<HttpResponse<Model>> {
-    await this.createProduct(httpRequest);
-    return noContent();
+    try {
+      await this.createProduct(httpRequest);
+      return noContent();
+    } catch {
+      return forbidden();
+    }
   }
 
   buildValidators({ name, description, brand, price, quantity }: HttpRequest): Validator[] {
