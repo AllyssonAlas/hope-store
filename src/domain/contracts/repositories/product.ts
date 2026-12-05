@@ -6,6 +6,7 @@ export namespace CreateProductRepository {
   export type Input = {
     name: string;
     description: string;
+    brand: string;
     price: number;
     quantity: number;
   };
