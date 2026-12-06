@@ -12,11 +12,11 @@ export namespace CreateProductRepository {
   };
 }
 
-export interface LoadProductsListRepository {
-  loadList: (input: LoadProductsListRepository.Input) => Promise<LoadProductsListRepository.Output>;
+export interface LoadProductsListByIdRepository {
+  loadListById: (input: LoadProductsListByIdRepository.Input) => Promise<LoadProductsListByIdRepository.Output>;
 }
 
-export namespace LoadProductsListRepository {
+export namespace LoadProductsListByIdRepository {
   export type Input = {
     ids: string[];
   };

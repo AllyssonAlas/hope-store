@@ -49,7 +49,7 @@ describe('PgProductRepository', () => {
     });
   });
 
-  describe('loadList', () => {
+  describe('loadListById', () => {
     it('Should return a product list', async () => {
       const newDate = new Date();
 
@@ -85,7 +85,7 @@ describe('PgProductRepository', () => {
         ],
       });
 
-      const productsList = await sut.loadList({
+      const productsList = await sut.loadListById({
         ids: ['product_id_1', 'product_id_2'],
       });
 
@@ -133,7 +133,7 @@ describe('PgProductRepository', () => {
         },
       });
 
-      const productsList = await sut.loadList({
+      const productsList = await sut.loadListById({
         ids: ['product_id_2', 'product_id_3'],
       });
 
