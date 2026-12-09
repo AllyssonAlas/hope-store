@@ -10,6 +10,24 @@ describe('LoadProductsController', () => {
 
   beforeAll(() => {
     productRepository = mock();
+    productRepository.loadList.mockResolvedValue([
+      {
+        id: 'product_id_1',
+        name: 'any_product_name',
+        description: 'any_product_description',
+        brand: 'any_brand_name',
+        price: 50,
+        quantity: 10,
+      },
+      {
+        id: 'product_id_2',
+        name: 'any_product_name',
+        description: 'any_product_description',
+        brand: 'any_brand_name',
+        price: 10,
+        quantity: 50,
+      },
+    ]);
   });
 
   beforeEach(() => {
@@ -45,6 +63,32 @@ describe('LoadProductsController', () => {
     expect(response).toEqual({
       data: null,
       statusCode: 204,
+    });
+  });
+
+  it('Should return 200 on success', async () => {
+    const response = await sut.handle(null);
+
+    expect(response).toEqual({
+      data: [
+        {
+          id: 'product_id_1',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 50,
+          quantity: 10,
+        },
+        {
+          id: 'product_id_2',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 10,
+          quantity: 50,
+        },
+      ],
+      statusCode: 200,
     });
   });
 });
