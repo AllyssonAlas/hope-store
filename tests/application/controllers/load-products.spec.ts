@@ -36,4 +36,15 @@ describe('LoadProductsController', () => {
       statusCode: 500,
     });
   });
+
+  it('Should return 204 if LoadProductsListRepository returns empty list', async () => {
+    productRepository.loadList.mockResolvedValueOnce([]);
+
+    const response = await sut.handle(null);
+
+    expect(response).toEqual({
+      data: null,
+      statusCode: 204,
+    });
+  });
 });
