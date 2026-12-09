@@ -54,4 +54,67 @@ describe('Product Routes', () => {
       expect(body).toEqual({ error: 'Unauthorized' });
     });
   });
+
+  describe('/GET /products', () => {
+    it('Should return 204 on success', async () => {
+      const date = new Date();
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
+      await prisma.product.createMany({
+        data: [
+          {
+            id: 'product_id_1',
+            name: 'any_product_name',
+            description: 'any_product_description',
+            brandName: 'any_brand_name',
+            price: 50,
+            quantity: 10,
+            createdAt: date,
+            updatedAt: date,
+          },
+          {
+            id: 'product_id_2',
+            name: 'any_product_name',
+            description: 'any_product_description',
+            brandName: 'any_brand_name',
+            price: 10,
+            quantity: 50,
+            createdAt: date,
+            updatedAt: date,
+          },
+        ],
+      });
+
+      const { body, status } = await request(app).get('/api/products');
+
+      expect(status).toBe(200);
+      expect(body).toEqual([
+        {
+          id: 'product_id_1',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 50,
+          quantity: 10,
+          createdAt: date.toISOString(),
+          updatedAt: date.toISOString(),
+        },
+        {
+          id: 'product_id_2',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 10,
+          quantity: 50,
+          createdAt: date.toISOString(),
+          updatedAt: date.toISOString(),
+        },
+      ]);
+    });
+  });
 });
