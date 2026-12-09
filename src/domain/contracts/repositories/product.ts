@@ -1,3 +1,5 @@
+import type { Product } from '#/domain/entities';
+
 export interface CreateProductRepository {
   create: (input: CreateProductRepository.Input) => Promise<void>;
 }
@@ -28,4 +30,14 @@ export namespace LoadProductsListByIdRepository {
     price: number;
     quantity: number;
   }>;
+}
+
+export interface LoadProductsListRepository {
+  loadList: (input: LoadProductsListRepository.Input) => Promise<LoadProductsListRepository.Output>;
+}
+
+export namespace LoadProductsListRepository {
+  export type Input = void;
+
+  export type Output = Product[];
 }

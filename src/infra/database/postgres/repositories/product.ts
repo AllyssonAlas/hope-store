@@ -1,8 +1,14 @@
 import { prisma } from '#/infra/database/postgres/prisma/client';
 
-import type { CreateProductRepository, LoadProductsListByIdRepository } from '#/domain/contracts/repositories';
+import type {
+  CreateProductRepository,
+  LoadProductsListByIdRepository,
+  LoadProductsListRepository,
+} from '#/domain/contracts/repositories';
 
-export class PgProductRepository implements CreateProductRepository, LoadProductsListByIdRepository {
+export class PgProductRepository
+  implements CreateProductRepository, LoadProductsListByIdRepository, LoadProductsListRepository
+{
   async create({ brand, ...input }: CreateProductRepository.Input): Promise<void> {
     await prisma.product.create({
       data: {
@@ -18,6 +24,16 @@ export class PgProductRepository implements CreateProductRepository, LoadProduct
         id: { in: ids },
       },
     });
+    const productsFormatted = products.map(({ brandName, price, ...product }) => ({
+      ...product,
+      brand: brandName,
+      price: Number(price),
+    }));
+    return productsFormatted;
+  }
+
+  async loadList(): Promise<LoadProductsListRepository.Output> {
+    const products = await prisma.product.findMany();
     const productsFormatted = products.map(({ brandName, price, ...product }) => ({
       ...product,
       brand: brandName,
