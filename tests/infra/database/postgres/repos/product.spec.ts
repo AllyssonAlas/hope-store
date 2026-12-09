@@ -141,4 +141,68 @@ describe('PgProductRepository', () => {
       expect(productsList).toHaveLength(0);
     });
   });
+
+  describe('loadList', () => {
+    it('Should return a product list', async () => {
+      const newDate = new Date();
+
+      await prisma.brand.create({
+        data: {
+          name: 'any_brand_name',
+          description: 'any_brand_description',
+        },
+      });
+
+      await prisma.product.createMany({
+        data: [
+          {
+            id: 'product_id_1',
+            name: 'any_product_name',
+            description: 'any_product_description',
+            brandName: 'any_brand_name',
+            price: 50,
+            quantity: 10,
+            createdAt: newDate,
+            updatedAt: newDate,
+          },
+          {
+            id: 'product_id_2',
+            name: 'any_product_name',
+            description: 'any_product_description',
+            brandName: 'any_brand_name',
+            price: 10,
+            quantity: 50,
+            createdAt: newDate,
+            updatedAt: newDate,
+          },
+        ],
+      });
+
+      const productsList = await sut.loadList();
+
+      expect(productsList).toEqual([
+        {
+          id: 'product_id_1',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 50,
+          quantity: 10,
+          createdAt: newDate,
+          updatedAt: newDate,
+        },
+        {
+          id: 'product_id_2',
+          name: 'any_product_name',
+          description: 'any_product_description',
+          brand: 'any_brand_name',
+          price: 10,
+          quantity: 50,
+          createdAt: newDate,
+          updatedAt: newDate,
+        },
+      ]);
+      expect(productsList).toHaveLength(2);
+    });
+  });
 });
