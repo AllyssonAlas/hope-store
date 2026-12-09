@@ -2,6 +2,7 @@ import { mock, type MockProxy } from 'jest-mock-extended';
 
 import type { LoadProductsListRepository } from '#/domain/contracts/repositories';
 import { LoadProductsController, Controller } from '#/application/controllers';
+import { ServerError } from '#/application/errors';
 
 describe('LoadProductsController', () => {
   let sut: LoadProductsController;
@@ -23,5 +24,16 @@ describe('LoadProductsController', () => {
     await sut.handle(null);
 
     expect(productRepository.loadList).toHaveBeenCalledTimes(1);
+  });
+
+  it('Should rethrow if LoadProductsListRepository throws', async () => {
+    productRepository.loadList.mockRejectedValueOnce(new Error('product_repository_error'));
+
+    const response = await sut.handle(null);
+
+    expect(response).toEqual({
+      data: new ServerError(),
+      statusCode: 500,
+    });
   });
 });
