@@ -24,7 +24,7 @@ export class PgProductRepository
         id: { in: ids },
       },
     });
-    const productsFormatted = products.map(({ brandName, price, ...product }) => ({
+    const productsFormatted = products.map(({ createdAt, updatedAt, brandName, price, ...product }) => ({
       ...product,
       brand: brandName,
       price: Number(price),
@@ -34,7 +34,7 @@ export class PgProductRepository
 
   async loadList(): Promise<LoadProductsListRepository.Output> {
     const products = await prisma.product.findMany();
-    const productsFormatted = products.map(({ brandName, price, ...product }) => ({
+    const productsFormatted = products.map(({ createdAt, updatedAt, brandName, price, ...product }) => ({
       ...product,
       brand: brandName,
       price: Number(price),

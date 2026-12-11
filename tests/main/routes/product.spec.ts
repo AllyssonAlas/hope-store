@@ -57,7 +57,6 @@ describe('Product Routes', () => {
 
   describe('/GET /products', () => {
     it('Should return 204 on success', async () => {
-      const date = new Date();
       await prisma.brand.create({
         data: {
           name: 'any_brand_name',
@@ -74,8 +73,6 @@ describe('Product Routes', () => {
             brandName: 'any_brand_name',
             price: 50,
             quantity: 10,
-            createdAt: date,
-            updatedAt: date,
           },
           {
             id: 'product_id_2',
@@ -84,8 +81,6 @@ describe('Product Routes', () => {
             brandName: 'any_brand_name',
             price: 10,
             quantity: 50,
-            createdAt: date,
-            updatedAt: date,
           },
         ],
       });
@@ -101,8 +96,6 @@ describe('Product Routes', () => {
           brand: 'any_brand_name',
           price: 50,
           quantity: 10,
-          createdAt: date.toISOString(),
-          updatedAt: date.toISOString(),
         },
         {
           id: 'product_id_2',
@@ -111,8 +104,6 @@ describe('Product Routes', () => {
           brand: 'any_brand_name',
           price: 10,
           quantity: 50,
-          createdAt: date.toISOString(),
-          updatedAt: date.toISOString(),
         },
       ]);
     });

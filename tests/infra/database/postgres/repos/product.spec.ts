@@ -51,8 +51,6 @@ describe('PgProductRepository', () => {
 
   describe('loadListById', () => {
     it('Should return a product list', async () => {
-      const newDate = new Date();
-
       await prisma.brand.create({
         data: {
           name: 'any_brand_name',
@@ -69,8 +67,6 @@ describe('PgProductRepository', () => {
             brandName: 'any_brand_name',
             price: 50,
             quantity: 10,
-            createdAt: newDate,
-            updatedAt: newDate,
           },
           {
             id: 'product_id_2',
@@ -79,8 +75,6 @@ describe('PgProductRepository', () => {
             brandName: 'any_brand_name',
             price: 10,
             quantity: 50,
-            createdAt: newDate,
-            updatedAt: newDate,
           },
         ],
       });
@@ -97,8 +91,6 @@ describe('PgProductRepository', () => {
           brand: 'any_brand_name',
           price: 50,
           quantity: 10,
-          createdAt: newDate,
-          updatedAt: newDate,
         },
         {
           id: 'product_id_2',
@@ -107,8 +99,6 @@ describe('PgProductRepository', () => {
           brand: 'any_brand_name',
           price: 10,
           quantity: 50,
-          createdAt: newDate,
-          updatedAt: newDate,
         },
       ]);
       expect(productsList).toHaveLength(2);
@@ -144,8 +134,6 @@ describe('PgProductRepository', () => {
 
   describe('loadList', () => {
     it('Should return a product list', async () => {
-      const newDate = new Date();
-
       await prisma.brand.create({
         data: {
           name: 'any_brand_name',
@@ -162,8 +150,6 @@ describe('PgProductRepository', () => {
             brandName: 'any_brand_name',
             price: 50,
             quantity: 10,
-            createdAt: newDate,
-            updatedAt: newDate,
           },
           {
             id: 'product_id_2',
@@ -172,8 +158,6 @@ describe('PgProductRepository', () => {
             brandName: 'any_brand_name',
             price: 10,
             quantity: 50,
-            createdAt: newDate,
-            updatedAt: newDate,
           },
         ],
       });
@@ -188,8 +172,6 @@ describe('PgProductRepository', () => {
           brand: 'any_brand_name',
           price: 50,
           quantity: 10,
-          createdAt: newDate,
-          updatedAt: newDate,
         },
         {
           id: 'product_id_2',
@@ -198,8 +180,6 @@ describe('PgProductRepository', () => {
           brand: 'any_brand_name',
           price: 10,
           quantity: 50,
-          createdAt: newDate,
-          updatedAt: newDate,
         },
       ]);
       expect(productsList).toHaveLength(2);
